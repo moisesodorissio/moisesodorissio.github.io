@@ -1,0 +1,2338 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moisés Nascimento — Graphic Designer & Art Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+ 
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --paper-fallback: #F3F2EE;
+      --ink-black: #181818;
+      --ink-white: #FFFFFF;
+ 
+      /* fundo inicial da Hero section */
+      --bg-hero: url('assets/fundo-pagina-about.jpg');
+ 
+      /* imagem de transição entre páginas */
+      --bg-transition: url('assets/imagem-trasicao.jpg');
+ 
+      /* imagem de transição lateral entre projetos */
+      --bg-project-transition: url('assets/transicao-navegacao-projetos.jpg');
+ 
+      /* proporção horizontal padrão dos cards e mídias de projeto */
+      --card-ratio: 16 / 10;
+ 
+      /* camada colorida aleatória no hover (apenas imagens de Selected Works) */
+      --swatch-tint: #002165;
+      --swatch-opacity: 0.52;
+ 
+      /* topo */
+      --edge: 24px;
+      --logo-h: 34px;
+      --header-h: calc(var(--edge) + var(--logo-h) + 22px);
+ 
+      --gutter: clamp(20px, 4vw, 72px);
+      --project-top: calc(var(--header-h) + 20px);
+ 
+      /* tipografia de destaque */
+      --track-display: -0.035em;
+    }
+ 
+    @media (max-width: 800px) {
+      :root {
+        --bg-transition: url('assets/imagem-transicao-mobile.jpg');
+      }
+    }
+ 
+    @media (max-width: 500px) {
+      :root { --edge: 18px; --logo-h: 26px; }
+    }
+ 
+    html {
+      scroll-behavior: auto;
+    }
+ 
+    body {
+      position: relative;
+      background-color: var(--paper-fallback);
+      color: var(--ink-black);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+ 
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; font-weight: inherit; color: inherit; }
+ 
+    /* ---------- PROTEÇÃO DAS IMAGENS: não arrastam, não selecionam, não recebem clique ---------- */
+    img, video {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+ 
+    .work-img, .project-media, .project-hero, .scatter-box, .photobooth {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+ 
+    /* ---------- CORTINA DE TRANSIÇÃO ENTRE PÁGINAS ---------- */
+    #page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: #111111;
+      background-image: var(--bg-transition);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      transform: translate3d(0, 100%, 0);
+      opacity: 0;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+ 
+    #page-curtain.enter {
+      opacity: 1;
+      transform: translate3d(0, 0%, 0);
+      transition: transform 0.36s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+    }
+ 
+    #page-curtain.leave {
+      opacity: 1;
+      transform: translate3d(0, -100%, 0);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.1s;
+    }
+ 
+    /* transição lateral entre projetos */
+    #page-curtain.project-nav-mode {
+      background-image: var(--bg-project-transition);
+    }
+ 
+    #page-curtain.project-nav-mode.nav-next-prep {
+      transition: none;
+      opacity: 0;
+      transform: translate3d(100%, 0, 0);
+    }
+ 
+    #page-curtain.project-nav-mode.nav-next-enter {
+      opacity: 1;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+    }
+ 
+    #page-curtain.project-nav-mode.nav-next-leave {
+      opacity: 1;
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.1s;
+    }
+ 
+    #page-curtain.project-nav-mode.nav-prev-prep {
+      transition: none;
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+    }
+ 
+    #page-curtain.project-nav-mode.nav-prev-enter {
+      opacity: 1;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+    }
+ 
+    #page-curtain.project-nav-mode.nav-prev-leave {
+      opacity: 1;
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.1s;
+    }
+ 
+    /* ---------- TOPO FIXO + PAINEL CLARO DESLIZANTE (DESKTOP) ---------- */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: var(--edge) 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: transparent;
+      pointer-events: none;
+    }
+ 
+    .header-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: calc(var(--header-h) + 58px);
+      background: rgba(247, 246, 242, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(24, 24, 24, 0.08);
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+    }
+ 
+    header.is-open .header-backdrop,
+    header:focus-within .header-backdrop {
+      transform: translateY(0);
+      opacity: 1;
+    }
+ 
+    .brand-nav-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+ 
+    .logo-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      transition: opacity 0.25s ease, filter 0.3s ease;
+    }
+    .logo-btn:hover { opacity: 0.72; }
+    .logo-img {
+      height: var(--logo-h);
+      width: auto;
+      display: block;
+      transition: filter 0.3s ease;
+    }
+ 
+    /* logo escuro sobre a hero clara */
+    body.hero-light-mode .logo-img {
+      filter: none;
+    }
+ 
+    /* logo branco apenas durante o hero section do projeto 02 */
+    body.project-02-hero-white .logo-img {
+      filter: brightness(0) invert(1);
+    }
+ 
+    body.project-02-hero-white header.is-open .logo-img {
+      filter: none;
+    }
+ 
+    .glass-menu {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 5vw, 76px);
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.24s ease,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.34s;
+    }
+ 
+    header.is-open .glass-menu,
+    header:focus-within .glass-menu {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity 0.28s ease 0.05s,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+        visibility 0s;
+    }
+ 
+    /* menu do topo: maiúscula só na primeira letra (Work, About...) */
+    .glass-menu-btn {
+      background: transparent;
+      border: 0;
+      padding: 6px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+      white-space: nowrap;
+    }
+ 
+    .glass-menu-btn:hover,
+    .glass-menu-btn:focus-visible {
+      opacity: 0.45;
+    }
+ 
+    /* ---------- MENU HAMBÚRGUER TRADICIONAL + DRAWER LATERAL (MOBILE) ---------- */
+    .mobile-burger,
+    .mobile-drawer,
+    .mobile-drawer-backdrop {
+      display: none;
+    }
+ 
+    @media (max-width: 800px) {
+      header.is-open .header-backdrop,
+      header:focus-within .header-backdrop {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+ 
+      .glass-menu {
+        display: none !important;
+      }
+ 
+      .mobile-burger {
+        position: fixed;
+        top: calc(var(--edge) - 7px);
+        left: 14px;
+        z-index: 70;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+ 
+      .mobile-burger-line {
+        position: absolute;
+        width: 20px;
+        height: 1.8px;
+        background-color: var(--ink-black);
+        border-radius: 2px;
+        pointer-events: none;
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.2s ease;
+      }
+ 
+      .mobile-burger-line--top { transform: translateY(-5.5px); }
+      .mobile-burger-line--mid { transform: translateY(0); }
+      .mobile-burger-line--bot { transform: translateY(5.5px); }
+ 
+      body.mobile-menu-open .mobile-burger-line--top {
+        transform: translateY(0) rotate(45deg);
+      }
+ 
+      body.mobile-menu-open .mobile-burger-line--mid {
+        opacity: 0;
+        transform: scaleX(0.3);
+      }
+ 
+      body.mobile-menu-open .mobile-burger-line--bot {
+        transform: translateY(0) rotate(-45deg);
+      }
+ 
+      .mobile-drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(17, 17, 17, 0.36);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+ 
+      body.mobile-menu-open .mobile-drawer-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+      }
+ 
+      .mobile-drawer {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 60;
+        width: min(78vw, 320px);
+        padding: 96px 28px 40px;
+        background: #F7F6F2;
+        border-right: 1px solid rgba(24, 24, 24, 0.08);
+        transform: translateX(-100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0.36s;
+      }
+ 
+      body.mobile-menu-open .mobile-drawer {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s;
+      }
+ 
+      .mobile-drawer-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+ 
+      .mobile-drawer-link {
+        background: transparent;
+        border: 0;
+        padding: 4px 0;
+        text-align: left;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink-black);
+        cursor: pointer;
+        transition: opacity 0.22s ease;
+      }
+ 
+      .mobile-drawer-link:hover,
+      .mobile-drawer-link:focus-visible {
+        opacity: 0.5;
+      }
+    }
+ 
+    /* ---------- VIEWS & TRANSIÇÃO DE OBJETOS AO ROLAR ---------- */
+    main {
+      flex: 1;
+      display: block;
+      width: 100%;
+      padding-top: var(--header-h);
+    }
+ 
+    .view { display: none; }
+    .view.active { display: block; }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .anim-obj {
+      opacity: 0;
+      transform: translateY(32px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger, 0ms);
+    }
+    .anim-obj.in {
+      opacity: 1;
+      transform: none;
+    }
+ 
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+ 
+    /* ---------- HOME: HERO (FIEL ÀS REFERÊNCIAS DESKTOP E MOBILE) ---------- */
+    .hero {
+      position: relative;
+      margin-top: calc(var(--header-h) * -1);
+      height: 100vh;
+      height: 100svh;
+      min-height: 540px;
+      display: grid;
+      grid-template-rows: 1fr auto 1fr;
+      align-items: center;
+      justify-items: center;
+      padding: calc(var(--edge) + var(--logo-h) + 28px) var(--gutter) clamp(56px, 8.5vh, 92px);
+      background-color: var(--paper-fallback);
+      background-image: var(--bg-hero);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+ 
+    .hero-top {
+      align-self: start;
+      padding-top: clamp(8px, 1.8vh, 22px);
+      text-align: center;
+    }
+ 
+    .hero-roles {
+      font-size: clamp(16px, 1.45vw, 24px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-align: center;
+      color: var(--ink-black);
+    }
+ 
+    .hero-paint-link {
+      background: transparent;
+      border: 0;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      /* camada própria na GPU: o scale não força re-rasterizar o PNG durante a cortina */
+      will-change: transform;
+      backface-visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    /* hover só em dispositivos com mouse (no mobile o hover "gruda" após o toque e causa o bug) */
+    @media (hover: hover) and (pointer: fine) {
+      .hero-paint-link:hover {
+        transform: scale(1.025);
+      }
+    }
+ 
+    /* ao clicar: congela o botão para não animar junto com a cortina de transição */
+    .hero-paint-link.is-leaving,
+    .hero-paint-link.is-leaving:hover,
+    .hero-paint-link.is-leaving:focus,
+    .hero-paint-link.is-leaving:focus-visible {
+      transform: none !important;
+      transition: none !important;
+    }
+ 
+    .hero-paint-img {
+      width: clamp(280px, 46vw, 660px);
+      height: auto;
+      display: block;
+    }
+ 
+    .hero-bottom {
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      padding-bottom: clamp(22px, 3.6vh, 46px);
+    }
+ 
+    .hero-statement {
+      font-size: clamp(14.5px, 1.2vw, 19.5px);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--ink-black);
+    }
+ 
+    .hero-scroll-arrow {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 30px;
+      color: var(--ink-black);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+ 
+    .hero-scroll-arrow:hover,
+    .hero-scroll-arrow:focus-visible {
+      transform: translateY(3px);
+      opacity: 0.6;
+    }
+ 
+    @media (max-width: 800px) {
+      .hero {
+        padding: calc(var(--edge) + var(--logo-h) + 20px) var(--gutter) clamp(26px, 5vh, 48px);
+      }
+      .hero-top {
+        align-self: center;
+        padding-top: 0;
+      }
+      .hero-roles {
+        font-size: clamp(24px, 6.8vw, 32px);
+        line-height: 1.12;
+      }
+      .hero-paint-link:hover,
+      .hero-paint-link:focus-visible {
+        transform: none;
+      }
+      .hero-paint-img {
+        width: min(86vw, 420px);
+      }
+      .hero-bottom {
+        align-self: end;
+        gap: 16px;
+        padding-bottom: clamp(12px, 3vh, 28px);
+      }
+      .hero-statement {
+        max-width: 28ch;
+        font-size: clamp(15px, 4.3vw, 19px);
+        line-height: 1.26;
+      }
+      .hero-scroll-arrow {
+        display: inline-flex;
+      }
+    }
+ 
+    /* ---------- LINKS DE TEXTO COM HOVER SIMPLES DE OPACIDADE (SEM AUMENTAR) ---------- */
+    .subtle-link {
+      color: inherit;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .subtle-link:hover,
+    .subtle-link:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .email-link {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+ 
+    /* ---------- GRID DE TRABALHOS (Selected Works, página Work e página About) ---------- */
+    #selected-works {
+      padding: clamp(92px, 11vw, 160px) var(--gutter) 0;
+    }
+ 
+    #view-work {
+      padding: clamp(56px, 7vw, 110px) var(--gutter) clamp(110px, 14vw, 180px);
+    }
+ 
+    .work-title {
+      font-size: clamp(28px, 6.58vw, 123px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      margin-bottom: clamp(44px, 5.5vw, 96px);
+      text-align: center;
+    }
+ 
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(20px, 2.5vw, 40px);
+      row-gap: clamp(48px, 6vw, 96px);
+      align-items: start;
+    }
+ 
+    @media (max-width: 800px) {
+      .work-grid { grid-template-columns: 1fr; row-gap: 44px; }
+    }
+ 
+    /* botão "See All Projects" depois da vitrine */
+    .work-more {
+      margin-top: clamp(48px, 6vw, 96px);
+      text-align: center;
+    }
+ 
+    .work-item { display: block; container-type: inline-size; }
+ 
+    .work-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--card-ratio);
+      overflow: hidden;
+      background: rgba(24, 24, 24, 0.07);
+    }
+ 
+    .work-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--swatch-tint);
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      transition: opacity 0.34s ease;
+    }
+ 
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    a.work-item:hover .work-img::after {
+      opacity: var(--swatch-opacity);
+    }
+ 
+    a.work-item:hover .work-img img {
+      transform: scale(1.02);
+    }
+ 
+    /* vitrine com imagem de hover: troca de imagem, sem a camada colorida */
+    .work-img .work-img-hover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    a.work-item:hover .work-img-hover { opacity: 1; }
+    .work-img.has-hover::after { display: none; }
+ 
+    .work-cap { padding-top: 14px; }
+    .work-name {
+      font-size: clamp(14px, 2.6cqw, 19px);
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    .work-name span { font-weight: 500; }
+    .work-cat {
+      margin-top: 4px;
+      font-size: clamp(12px, 2cqw, 14px);
+      font-weight: 500;
+      color: rgba(24, 24, 24, 0.55);
+    }
+    .work-line {
+      margin-top: 12px;
+      max-width: 34em;
+      font-size: clamp(13px, 2.2cqw, 15px);
+      font-weight: 500;
+    }
+ 
+    /* ---------- FECHO DA HOME (ABOUT -> WORK WITH ME -> WHAT I DO -> FOLLOW ME) ---------- */
+    .closing {
+      padding: clamp(88px, 11vw, 148px) var(--gutter) clamp(96px, 12vw, 150px);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(40px, 5vw, 68px);
+    }
+ 
+    .closing-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(16px, 2vw, 32px);
+      align-items: baseline;
+    }
+ 
+    .closing-row .label {
+      grid-column: 1 / span 3;
+      padding-top: 2px;
+    }
+ 
+    .closing-row .closing-content {
+      grid-column: 5 / -1;
+      max-width: 56em;
+    }
+ 
+    .closing p,
+    .closing li {
+      font-size: clamp(15px, 1.25vw, 20px);
+      font-weight: 500;
+      line-height: 1.5;
+      list-style: none;
+    }
+ 
+    .closing li + li { margin-top: 8px; }
+    .closing-content p + p { margin-top: 1em; }
+ 
+    .closing .closing-light p {
+      font-weight: 400;
+    }
+ 
+    .closing-row.about-row {
+      --stmt-fs: clamp(28px, 3.6vw, 64px);
+      align-items: start;
+    }
+ 
+    .closing-row.about-row .label {
+      padding-top: calc(var(--stmt-fs) * 0.1868 - 2.9px);
+    }
+ 
+    .closing-row.about-row .closing-content {
+      max-width: none;
+    }
+ 
+    .closing .about-statement {
+      font-size: var(--stmt-fs);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      max-width: 18em;
+      text-wrap: balance;
+    }
+ 
+    .closing .about-cta {
+      display: inline-block;
+      margin-top: clamp(24px, 2.6vw, 40px);
+      font-size: clamp(14px, 1.15vw, 18px);
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+ 
+    @media (max-width: 800px) {
+      .closing-row {
+        row-gap: 10px;
+      }
+      .closing-row .label,
+      .closing-row .closing-content {
+        grid-column: 1 / -1;
+      }
+      .closing-row.about-row .label {
+        padding-top: 2px;
+      }
+    }
+ 
+    /* ---------- PÁGINA ABOUT (SEPARADA) ---------- */
+    #view-about {
+      padding: clamp(56px, 8vw, 120px) var(--gutter) 0;
+    }
+ 
+    .about-hero-text {
+      font-size: clamp(24px, 4.5vw, 83px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      max-width: 13em;
+      margin: 0 auto;
+      text-align: center;
+      text-wrap: balance;
+    }
+ 
+    @media (max-width: 800px) {
+      #view-about {
+        padding-top: clamp(44px, 8vw, 72px);
+      }
+      .about-hero-text {
+        max-width: 10.5em;
+        font-size: clamp(34px, 9.6vw, 50px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+      }
+    }
+ 
+    .photobooth {
+      width: clamp(160px, 17.5vw, 340px);
+      aspect-ratio: 3 / 4;
+      margin: clamp(120px, 15vw, 260px) auto 0;
+      overflow: hidden;
+      background-color: #111111;
+    }
+ 
+    .photobooth[hidden] {
+      display: none;
+    }
+ 
+    .photobooth img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+ 
+    @media (max-width: 850px) {
+      .photobooth { width: min(60vw, 240px); }
+    }
+ 
+    .about-flow {
+      --flow-fs: clamp(22px, 3.1vw, 56px);
+      margin-top: clamp(100px, 13vw, 230px);
+      padding-bottom: clamp(96px, 12vw, 156px);
+      text-align: left;
+    }
+ 
+    .about-flow p {
+      font-size: var(--flow-fs);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      max-width: 26em;
+      margin-left: auto;
+      margin-right: auto;
+    }
+ 
+    .about-flow p + p {
+      margin-top: clamp(32px, 4vw, 64px);
+    }
+ 
+    .about-flow p.about-contact-wrap {
+      margin-top: clamp(48px, 6vw, 88px);
+      font-size: clamp(22px, 2.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+ 
+    .about-flow .about-contact-link {
+      font-size: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+ 
+    .about-flow .work-grid {
+      margin: clamp(80px, 10vw, 160px) 0;
+    }
+ 
+    .about-flow .work-grid:empty {
+      display: none;
+      margin: 0;
+    }
+ 
+    .work-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+ 
+    @media (max-width: 800px) {
+      .work-grid--three { grid-template-columns: 1fr; }
+    }
+ 
+    /* ---------- PÁGINA DO PROJETO ---------- */
+    #view-project {
+      width: 100%;
+      margin: calc(var(--header-h) * -1) 0 0;
+      padding: 0;
+    }
+ 
+    .project-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #111111;
+    }
+ 
+    .project-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+ 
+    .project-wrap {
+      --pgap: clamp(16px, 2vw, 32px);
+      width: 100%;
+      max-width: 2200px;
+      margin: 0 auto;
+      padding: 0 clamp(64px, 4.6vw, 96px);
+    }
+ 
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+      column-gap: clamp(32px, 5vw, 110px);
+      align-items: start;
+    }
+ 
+    .project-info {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: var(--project-top) 0 48px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .project-info::-webkit-scrollbar { display: none; }
+ 
+    .project-title {
+      font-size: clamp(38px, 4.6vw, 80px);
+      font-weight: 700;
+      letter-spacing: var(--track-display);
+      line-height: 1.05;
+      margin: -0.161em 0 0.4em;
+      max-width: 12em;
+    }
+ 
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+      margin-bottom: 24px;
+      font-size: clamp(11px, 0.85vw, 13px);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .project-desc { max-width: 28em; }
+    .project-desc p {
+      font-size: clamp(14px, 1.05vw, 17px);
+      font-weight: 500;
+      margin-bottom: 0.9em;
+    }
+ 
+    .project-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pgap);
+      padding: var(--project-top) 0 var(--pgap);
+    }
+ 
+    .project-media {
+      position: relative;
+      aspect-ratio: var(--card-ratio);
+      overflow: hidden;
+      background: rgba(24, 24, 24, 0.06);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+ 
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+ 
+    .project-rest {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pgap);
+    }
+ 
+    .project-media.pr-wide   { aspect-ratio: 16 / 9; }
+    .project-media.pr-square { aspect-ratio: 1 / 1; width: clamp(300px, 62%, 1100px); align-self: center; }
+    .project-media.pr-tall   { aspect-ratio: 3 / 4; }
+ 
+    .pr-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--pgap);
+    }
+ 
+    .project-cta {
+      display: flex;
+      justify-content: center;
+      padding: clamp(96px, 12vw, 180px) 0 clamp(72px, 9vw, 130px);
+    }
+ 
+    .cta-btn {
+      display: inline-block;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--ink-black);
+      font-size: clamp(14px, 1.15vw, 18px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .cta-btn:hover,
+    .cta-btn:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .project-arrow {
+      position: fixed;
+      top: 50%;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 72px;
+      color: var(--ink-black);
+      transform: translateY(-50%);
+      transition: opacity 0.22s ease;
+    }
+    body.on-project .project-arrow { display: flex; }
+    .project-arrow[hidden] { display: none !important; }
+    .project-arrow.prev { left: clamp(10px, 1.4vw, 24px); }
+    .project-arrow.next { right: clamp(10px, 1.4vw, 24px); }
+    .project-arrow:hover,
+    .project-arrow:focus-visible { opacity: 0.5; }
+ 
+    .plus-circle-icon {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+ 
+    @media (max-width: 900px) {
+      .project-layout { grid-template-columns: 1fr; }
+      .project-wrap { padding: 0 52px; }
+      .project-info { position: static; height: auto; overflow: visible; padding: 40px 0 32px; }
+      .project-gallery { padding: 0 0 var(--pgap); }
+      .project-media.pr-square { width: 100%; }
+      .project-arrow { width: 40px; }
+      .plus-circle-icon { width: 32px; height: 32px; }
+    }
+ 
+    /* ---------- PÁGINA PLAYGROUND (DINÂMICA: assets/playground1.jpg, playground2.jpg...) ---------- */
+    #view-playground {
+      padding: clamp(56px, 7vw, 110px) clamp(12px, 1.6vw, 28px) clamp(120px, 15vw, 200px);
+    }
+ 
+    .playground-header {
+      margin-bottom: clamp(64px, 8vw, 128px);
+      text-align: center;
+    }
+ 
+    .playground-title {
+      font-size: clamp(28px, 5.95vw, 109px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+    }
+ 
+    .scatter-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(120px, 15vw, 260px);
+      width: 100%;
+      margin: 0;
+    }
+ 
+    .scatter-item {
+      width: 100%;
+      margin: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+ 
+    .scatter-item:nth-child(odd)  { align-self: flex-start; width: 78%; }
+    .scatter-item:nth-child(even) { align-self: flex-end;   width: 66%; }
+ 
+    .scatter-box {
+      position: relative;
+      width: 100%;
+      background-color: #111111;
+      overflow: hidden;
+    }
+ 
+    .scatter-box img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+ 
+    .scatter-item--landscape .scatter-box { aspect-ratio: 16 / 10; }
+    .scatter-item--wide .scatter-box      { aspect-ratio: 16 / 9; }
+    .scatter-item--square .scatter-box    { aspect-ratio: 4 / 4; }
+    .scatter-item--portrait .scatter-box  { aspect-ratio: 4 / 5; }
+ 
+    @media (min-width: 820px) {
+      .scatter-item:nth-child(6n + 1) {
+        align-self: flex-start;
+        width: clamp(260px, 30%, 520px);
+        margin-left: 0;
+      }
+      .scatter-item:nth-child(6n + 2) {
+        align-self: flex-end;
+        width: clamp(300px, 38%, 640px);
+        margin-right: 0;
+      }
+      .scatter-item:nth-child(6n + 3) {
+        align-self: center;
+        width: clamp(320px, 44%, 740px);
+      }
+      .scatter-item:nth-child(6n + 4) {
+        align-self: flex-start;
+        width: clamp(240px, 26%, 440px);
+        margin-left: 22%;
+      }
+      .scatter-item:nth-child(6n + 5) {
+        align-self: flex-end;
+        width: clamp(260px, 32%, 540px);
+        margin-right: 16%;
+      }
+      .scatter-item:nth-child(6n) {
+        align-self: flex-start;
+        width: clamp(300px, 36%, 600px);
+        margin-left: 6%;
+      }
+    }
+ 
+    /* ---------- PÁGINA CONTACT (FORMULÁRIO NA MESMA ESTÉTICA) ---------- */
+    #view-contact {
+      padding: clamp(56px, 8vw, 120px) var(--gutter) clamp(110px, 14vw, 180px);
+    }
+ 
+    .contact-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(16px, 2.5vw, 48px);
+      row-gap: 44px;
+    }
+ 
+    .contact-intro {
+      grid-column: 1 / span 5;
+    }
+ 
+    .contact-title {
+      font-size: clamp(38px, 5.2vw, 86px);
+      font-weight: 700;
+      letter-spacing: var(--track-display);
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+ 
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(24, 24, 24, 0.3);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+ 
+    .contact-copy {
+      font-size: clamp(15px, 1.15vw, 18px);
+      line-height: 1.5;
+      max-width: 28em;
+    }
+ 
+    .contact-form {
+      grid-column: 6 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+ 
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+ 
+    .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+ 
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(24, 24, 24, 0.28);
+      padding: 12px 0;
+      font-size: clamp(16px, 1.3vw, 20px);
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+ 
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-bottom-color: var(--ink-black);
+    }
+ 
+    .field-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+ 
+    .contact-submit-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+ 
+    .contact-submit-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--ink-black);
+      font-size: clamp(14px, 1.15vw, 18px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .contact-submit-btn:hover,
+    .contact-submit-btn:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .contact-status {
+      font-size: 14px;
+      color: rgba(24, 24, 24, 0.78);
+    }
+ 
+    @media (max-width: 850px) {
+      .contact-intro,
+      .contact-form { grid-column: 1 / -1; }
+    }
+ 
+    /* ---------- RODAPÉ CURTO TRANSPARENTE + TINTA DO RODAPÉ ---------- */
+    .site-footer {
+      width: 100%;
+      background: transparent;
+      color: var(--ink-black);
+      border-top: 1px solid rgba(24, 24, 24, 0.12);
+    }
+ 
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 32px;
+      flex-wrap: wrap;
+      padding: 16px var(--gutter) clamp(24px, 3vw, 44px);
+      font-size: clamp(12px, 0.95vw, 14px);
+      line-height: 1.3;
+    }
+ 
+    .footer-credit {
+      font-weight: 400;
+    }
+ 
+    .footer-credit strong {
+      font-weight: 700;
+    }
+ 
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 36px);
+      flex-wrap: wrap;
+    }
+ 
+    .footer-link {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .footer-link:hover,
+    .footer-link:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .footer-paint-wrap {
+      width: 100%;
+      line-height: 0;
+    }
+ 
+    .footer-paint-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div id="page-curtain" aria-hidden="true"></div>
+ 
+  <!-- BOTÃO HAMBÚRGUER TRADICIONAL + BACKDROP + MENU LATERAL (MOBILE) -->
+  <button
+    id="mobile-menu-toggle"
+    type="button"
+    class="mobile-burger"
+    aria-label="Abrir menu de navegação"
+    aria-controls="mobile-drawer"
+    aria-expanded="false"
+  >
+    <span class="mobile-burger-line mobile-burger-line--top" aria-hidden="true"></span>
+    <span class="mobile-burger-line mobile-burger-line--mid" aria-hidden="true"></span>
+    <span class="mobile-burger-line mobile-burger-line--bot" aria-hidden="true"></span>
+  </button>
+ 
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+ 
+  <aside
+    id="mobile-drawer"
+    class="mobile-drawer"
+    aria-label="Menu mobile"
+    aria-hidden="true"
+  >
+    <nav class="mobile-drawer-nav">
+      <button type="button" class="mobile-drawer-link" data-nav="home">Home</button>
+      <button type="button" class="mobile-drawer-link" data-nav="work">Work</button>
+      <button type="button" class="mobile-drawer-link" data-nav="about">About</button>
+      <button type="button" class="mobile-drawer-link" data-nav="playground">Playground</button>
+      <button type="button" class="mobile-drawer-link" data-nav="contact">Contact</button>
+    </nav>
+  </aside>
+ 
+  <header id="site-header">
+    <div class="header-backdrop" aria-hidden="true"></div>
+ 
+    <div id="brand-nav-zone" class="brand-nav-zone">
+      <button id="header-btn" type="button" class="logo-btn" onclick="navigateTo('home')" title="Menu e início">
+        <img id="header-logo-img" src="assets/logo-moises.png" alt="Moisés Nascimento" class="logo-img">
+      </button>
+ 
+      <nav id="glass-menu" class="glass-menu" aria-label="Navegação principal">
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('home')">Home</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('work')">Work</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('about')">About</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('playground')">Playground</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('contact')">Contact</button>
+      </nav>
+    </div>
+  </header>
+ 
+  <main>
+    <!-- HOME: hero + Selected Works + fecho (About, Work With Me, What I Do, Follow Me) -->
+    <section id="view-home" class="view active">
+ 
+      <div id="hero-section" class="hero">
+        <div class="hero-top">
+          <p class="hero-roles">
+            Art Director<br>
+            Graphic Designer<br>
+            Artist
+          </p>
+        </div>
+ 
+        <button
+          type="button"
+          class="hero-paint-link"
+          aria-label="Ver trabalhos em Work"
+        >
+          <img src="assets/tinta-isolada.png" alt="Barra de tintas" class="hero-paint-img">
+        </button>
+ 
+        <div class="hero-bottom">
+          <p class="hero-statement">
+            Creating for the music, fashion<br>
+            and publishing industries, brands<br>
+            and cultural projects.
+          </p>
+          <a href="#selected-works" class="hero-scroll-arrow" aria-label="Rolar para Selected Works">
+            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">
+              <path d="M2 2L10 10L18 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+ 
+      <section id="selected-works">
+        <h2 class="work-title anim-obj">Selected Works</h2>
+        <div id="work-rows" class="work-grid"></div>
+        <div class="work-more anim-obj">
+          <a class="cta-btn" href="#work" onclick="event.preventDefault(); navigateTo('work');">See All Projects</a>
+        </div>
+      </section>
+ 
+      <section id="closing-section" class="closing">
+        <div class="closing-row about-row anim-obj" style="--stagger: 0ms;">
+          <h3 class="label">About</h3>
+          <div class="closing-content">
+            <p class="about-statement">
+              I’m Moisés, a graphic designer and art director from Brazil, crafting emotional, editorial visual worlds for music, fashion and publishing.
+            </p>
+            <a class="about-cta subtle-link" href="#about">Know more about me </a>
+          </div>
+        </div>
+ 
+        <div class="closing-row anim-obj" style="--stagger: 90ms;">
+          <h3 class="label">Work With Me</h3>
+          <div class="closing-content">
+            <p><a class="subtle-link email-link" href="mailto:hello@moisesnascimento.com">hello@moisesnascimento.com</a></p>
+          </div>
+        </div>
+ 
+        <div class="closing-row anim-obj" style="--stagger: 180ms;">
+          <h3 class="label">What I Do</h3>
+          <div class="closing-content closing-light">
+            <p>Art Direction, Visual Identity for Music, Cover Artwork, Album and Era Campaigns, Vinyl and CD Packaging, Merchandise Design, Custom Paintings, Mixed-Media Artwork, Editorial Design, Publication Layouts, Tour Posters, Gig Flyers and Creative Direction for independent artists, labels and cultural brands.</p>
+          </div>
+        </div>
+ 
+        <div class="closing-row anim-obj" style="--stagger: 270ms;">
+          <h3 class="label">Follow Me</h3>
+          <div class="closing-content">
+            <ul>
+              <li><a class="subtle-link" href="https://www.instagram.com/nascimento__moises/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a class="subtle-link" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+ 
+    </section>
+ 
+    <!-- WORK: PÁGINA SEPARADA (REPLICAÇÃO DA SEÇÃO SELECTED WORKS) -->
+    <section id="view-work" class="view">
+      <h1 class="work-title anim-obj">Selected Works</h1>
+      <div id="work-page-rows" class="work-grid"></div>
+    </section>
+ 
+    <!-- ABOUT: PÁGINA SEPARADA -->
+    <section id="view-about" class="view">
+ 
+      <div class="about-hero anim-obj">
+        <h1 class="about-hero-text">
+          After working for 10 years at a famous Brazilian fashion brand, I started working as a creative who blends painting with graphic design.
+        </h1>
+      </div>
+ 
+      <figure id="about-photobooth" class="photobooth anim-obj" hidden>
+        <img id="about-photobooth-img" src="" alt="Retrato de Moisés Nascimento" loading="lazy" decoding="async">
+      </figure>
+ 
+      <div class="about-flow">
+        <p class="anim-obj">
+          I’m Moisés Nascimento, an art director, graphic designer, and artist from Brazil who creates visuals for the music, publishing, and fashion industries, as well as brands and cultural projects, while exploring the intersection of fine art and graphic design.
+        </p>
+        <p class="anim-obj">
+          As a multilayered creative who spent years inside the fashion industry and has been an artist for so long, everything I learned shaped how I see the world and the way I craft my work.
+        </p>
+ 
+        <div id="about-past-rows" class="work-grid work-grid--three"></div>
+ 
+        <p class="anim-obj">
+          Today, I work independently with artists worldwide, labels, publishers, and brands on album design, covers, merch, packaging, visual identity, websites, gig flyers, posters, publications, and much more.
+        </p>
+ 
+        <p class="anim-obj about-contact-wrap">
+          <a class="subtle-link about-contact-link" href="#contact">Work With Me</a>
+        </p>
+      </div>
+ 
+    </section>
+ 
+    <!-- PROJETO (preenchido pelo JavaScript) -->
+    <section id="view-project" class="view"></section>
+ 
+    <!-- PLAYGROUND: GALERIA EDITORIAL DINÂMICA (playground1.jpg, playground2.jpg...) -->
+    <section id="view-playground" class="view">
+      <div class="playground-header">
+        <h1 class="playground-title">Playground</h1>
+      </div>
+      <div id="scatter-gallery" class="scatter-gallery"></div>
+    </section>
+ 
+    <!-- CONTACT: FORMULÁRIO -->
+    <section id="view-contact" class="view">
+      <div class="contact-wrap anim-obj">
+        <div class="contact-intro">
+          <h1 class="contact-title">Contact</h1>
+          <span class="availability-badge">Available Now</span>
+          <p class="contact-copy">
+            Let's talk about your next project and how we can make it happen.
+          </p>
+        </div>
+ 
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field-group">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your name" required>
+          </div>
+ 
+          <div class="field-group">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+ 
+          <div class="field-group">
+            <label for="contact-message">Message (Optional)</label>
+            <textarea id="contact-message" name="message" placeholder="Tell me briefly about the project, timeline or idea..."></textarea>
+          </div>
+ 
+          <div class="contact-submit-row">
+            <button type="submit" class="contact-submit-btn">Send Inquiry</button>
+            <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+ 
+  <!-- RODAPÉ EM TODAS AS PÁGINAS -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-bar">
+      <p class="footer-credit">
+        <strong>©Moisés Nascimento</strong> | Art Director, Graphic Designer and Artist
+      </p>
+      <div class="footer-links">
+        <a
+          class="footer-link"
+          href="https://www.instagram.com/nascimento__moises/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Instagram</a>
+        <a
+          class="footer-link"
+          href="#contact"
+          onclick="event.preventDefault(); navigateTo('contact');"
+        >hello@moisesnascimento.com</a>
+      </div>
+    </div>
+    <div class="footer-paint-wrap" aria-hidden="true">
+      <img src="assets/tinta-rodape.png" alt="" class="footer-paint-img">
+    </div>
+  </footer>
+ 
+  <a id="arrow-prev" class="project-arrow prev" href="#work" aria-label="Previous project">
+    <svg class="plus-circle-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.8" />
+      <path d="M18 11.5V24.5M11.5 18H24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </a>
+  <a id="arrow-next" class="project-arrow next" href="#work" aria-label="Next project">
+    <svg class="plus-circle-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.8" />
+      <path d="M18 11.5V24.5M11.5 18H24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </a>
+ 
+  <script>
+    const HOVER_SWATCH_COLORS = [
+      '#c70000',
+      '#002165',
+      '#005612',
+      '#ff7a00'
+    ];
+ 
+    function pickRandomSwatchColor(el) {
+      const prev = el.dataset.lastSwatch;
+      const pool = HOVER_SWATCH_COLORS.filter(c => c !== prev);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      el.dataset.lastSwatch = chosen;
+      el.style.setProperty('--swatch-tint', chosen);
+    }
+ 
+    function bindRandomHoverSwatches(root = document) {
+      const targets = root.querySelectorAll('.work-img');
+      targets.forEach(el => {
+        if (el.dataset.swatchBound) return;
+        el.dataset.swatchBound = '1';
+        el.addEventListener('pointerenter', () => pickRandomSwatchColor(el));
+        el.addEventListener('focusin', () => pickRandomSwatchColor(el));
+      });
+    }
+ 
+    /* ---------- PROJETOS (SISTEMA AUTOMÁTICO) ---------- */
+    const PROJECT_IMG_DIR    = 'assets'; /* tudo solto em assets/: projeto1-vitrine.jpg, projeto1-imagem1.jpg... */
+    const IMAGES_PER_PROJECT = 9;
+    const HOME_LIMIT         = 6;
+    const NEWEST_FIRST       = false;
+    const PROBE_BATCH        = 12;
+    const PROBE_MAX          = 300;
+ 
+    const LINHA = '“A short line about the project goes here.”';
+    const TEXTO = 'Use this space to talk about the project: the brief, the concept, the references and the process behind the final result.\n\nA second paragraph can cover materials, tools and the outcome.';
+ 
+    const PROJECT_INFO = {
+      1: {
+        title: 'Concept Redesign for Adrianne Lenker’s album and vinyl package',
+        category: 'Album Cover, Packaging', year: '2026',
+        line: 'Concept Redesign for album cover, vinyl package and merch design.',
+        description: 'Concept Redesign for Adrianne Lenker’s album Songs and Instrumentals, and vinyl package, including the cover done as a mixed media art/design of her portrait made with acrylics on paper and digital work, and a merch design concept.'
+      },
+      2: {
+        title: 'Merch design for Caroline Alves', category: 'Merch Design', year: '2026',
+        line: 'Merch design for Caroline Alves’ new EP ‘The Queen of Nothing’.',
+        description: 'Had the opportunity to work on a merch design piece for Carolina Alves, the Brazilian pop star, for the release of her new EP called The Queen of Nothing.'
+      }
+    };
+ 
+    const projectBase = n => `${PROJECT_IMG_DIR}/projeto${n}`;
+ 
+    const projeto = (n, info = {}, hasHover = false) => {
+      const base = projectBase(n);
+      return {
+        n,
+        id: `projeto-${String(n).padStart(2, '0')}`,
+        title:       info.title       || `Project Title ${String(n).padStart(2, '0')}`,
+        category:    info.category    || 'Graphic Design',
+        year:        info.year        || String(new Date().getFullYear()),
+        line:        info.line        || LINHA,
+        description: info.description || TEXTO,
+        cover:  `${base}-vitrine.jpg`,
+        hover:  hasHover ? `${base}-vitrine-hover.jpg` : null,
+        hero:   `${base}-full.jpg`,
+        images: Array.from({ length: IMAGES_PER_PROJECT }, (_, i) => `${base}-imagem${i + 1}.jpg`)
+      };
+    };
+ 
+    const imageExists = src => new Promise(resolve => {
+      const img = new Image();
+      img.onload  = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src;
+    });
+ 
+    async function loadProjectInfo(n) {
+      try {
+        const res = await fetch(`${projectBase(n)}-info.json`, { cache: 'no-cache' });
+        if (!res.ok) return {};
+        return await res.json();
+      } catch (e) {
+        return {};
+      }
+    }
+ 
+    async function discoverProjects() {
+      const found = [];
+      for (let start = 1; start <= PROBE_MAX; start += PROBE_BATCH) {
+        const nums = Array.from({ length: PROBE_BATCH }, (_, i) => start + i);
+        const hits = await Promise.all(nums.map(n => imageExists(`${projectBase(n)}-vitrine.jpg`)));
+        const batch = nums.filter((_, i) => hits[i]);
+        if (!batch.length) break;
+        found.push(...batch);
+      }
+ 
+      const extras = await Promise.all(found.map(async n => ({
+        info:  await loadProjectInfo(n),
+        hover: await imageExists(`${projectBase(n)}-vitrine-hover.jpg`)
+      })));
+ 
+      const list = found.map((n, i) =>
+        projeto(n, { ...(PROJECT_INFO[n] || {}), ...extras[i].info }, extras[i].hover));
+ 
+      list.sort((a, b) => NEWEST_FIRST ? b.n - a.n : a.n - b.n);
+      return list;
+    }
+ 
+    let projects = [];
+ 
+    /* ---------- ABOUT (SISTEMA AUTOMÁTICO: assets/about1.jpg, about2.jpg...) ---------- */
+    const ABOUT_DIR = 'assets';
+    const ABOUT_HERO_FILE = `${ABOUT_DIR}/about1.jpg`;
+    const ABOUT_GALLERY_FILES = [
+      { src: `${ABOUT_DIR}/about2.jpg`,  alt: 'About 2' },
+      { src: `${ABOUT_DIR}/about3.jpg`,  alt: 'About 3' },
+      { src: `${ABOUT_DIR}/about4.jpeg`, alt: 'About 4' }
+    ];
+    let aboutLoaded = false;
+ 
+    async function renderAboutAssets() {
+      const booth = document.getElementById('about-photobooth');
+      const boothImg = document.getElementById('about-photobooth-img');
+      const grid = document.getElementById('about-past-rows');
+ 
+      if (aboutLoaded) {
+        observeAnimatedObjects();
+        return;
+      }
+      aboutLoaded = true;
+ 
+      const [hasHero, ...galleryHits] = await Promise.all([
+        imageExists(ABOUT_HERO_FILE),
+        ...ABOUT_GALLERY_FILES.map(item => imageExists(item.src))
+      ]);
+ 
+      if (booth && boothImg) {
+        if (hasHero) {
+          boothImg.src = ABOUT_HERO_FILE;
+          booth.hidden = false;
+        } else {
+          booth.hidden = true;
+          boothImg.removeAttribute('src');
+        }
+      }
+ 
+      if (grid) {
+        const available = ABOUT_GALLERY_FILES.filter((_, i) => galleryHits[i]);
+        grid.innerHTML = available.map((p, idx) => `
+          <figure class="work-item anim-obj" style="--stagger: ${idx * 90}ms;">
+            <div class="work-img">
+              <img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async" onerror="this.closest('.work-item')?.remove()">
+            </div>
+          </figure>`).join('');
+      }
+ 
+      observeAnimatedObjects();
+    }
+ 
+    /* ---------- PLAYGROUND (SISTEMA AUTOMÁTICO: playground1.jpg, playground2.jpg...) ---------- */
+    const PLAYGROUND_DIR    = 'assets';
+    const PLAYGROUND_RATIOS = ['landscape', 'portrait', 'wide', 'square', 'landscape'];
+    const PLAYGROUND_BATCH  = 12;
+    const PLAYGROUND_MAX    = 300;
+    let playgroundItems = [];
+    let playgroundLoaded = false;
+ 
+    async function discoverPlayground() {
+      if (playgroundLoaded) return playgroundItems;
+      const found = [];
+      for (let start = 1; start <= PLAYGROUND_MAX; start += PLAYGROUND_BATCH) {
+        const nums = Array.from({ length: PLAYGROUND_BATCH }, (_, i) => start + i);
+        const hits = await Promise.all(nums.map(n => imageExists(`${PLAYGROUND_DIR}/playground${n}.jpg`)));
+        const batch = nums.filter((_, i) => hits[i]);
+        if (!batch.length) break;
+        found.push(...batch);
+      }
+      playgroundItems = found.map((n, i) => ({
+        src: `${PLAYGROUND_DIR}/playground${n}.jpg`,
+        ratio: PLAYGROUND_RATIOS[i % PLAYGROUND_RATIOS.length]
+      }));
+      playgroundLoaded = true;
+      return playgroundItems;
+    }
+ 
+    const views = {
+      home:       document.getElementById('view-home'),
+      work:       document.getElementById('view-work'),
+      about:      document.getElementById('view-about'),
+      project:    document.getElementById('view-project'),
+      playground: document.getElementById('view-playground'),
+      contact:    document.getElementById('view-contact')
+    };
+ 
+    const PAGE_VIEWS = ['work', 'about', 'playground', 'contact'];
+ 
+    const arrowPrev   = document.getElementById('arrow-prev');
+    const arrowNext   = document.getElementById('arrow-next');
+    const heroSection = document.getElementById('hero-section');
+    const curtain     = document.getElementById('page-curtain');
+    const siteHeader  = document.getElementById('site-header');
+    const navZone     = document.getElementById('brand-nav-zone');
+ 
+    let current = 'home';
+    let activeProjectId = null;
+    let lastHomeY = null;
+    let isTransitioning = false;
+    let projectNavDirection = null;
+    let transitionTimers = [];
+ 
+    function clearTransitionTimers() {
+      transitionTimers.forEach(id => clearTimeout(id));
+      transitionTimers = [];
+    }
+ 
+    /* pré-carrega as imagens de transição */
+    const preloadCurtainDesktop = new Image();
+    preloadCurtainDesktop.src = 'assets/imagem-trasicao.jpg';
+    const preloadCurtainMobile = new Image();
+    preloadCurtainMobile.src = 'assets/imagem-transicao-mobile.jpg';
+    const preloadCurtainProjectNav = new Image();
+    preloadCurtainProjectNav.src = 'assets/transicao-navegacao-projetos.jpg';
+ 
+    /* ---------- LOGO ESCURO NA HERO CLARA + BRANCO NO HERO DO PROJETO 02 ---------- */
+    function updateHomeHeroLogo() {
+      const onHero = current === 'home' && heroSection && heroSection.getBoundingClientRect().bottom > 80;
+      document.body.classList.toggle('hero-light-mode', Boolean(onHero));
+    }
+ 
+    function updateProject2HeroLogo() {
+      updateHomeHeroLogo();
+      if (current !== 'project' || activeProjectId !== 'projeto-02') {
+        document.body.classList.remove('project-02-hero-white');
+        return;
+      }
+      const heroEl = views.project.querySelector('.project-hero');
+      if (!heroEl) {
+        document.body.classList.remove('project-02-hero-white');
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      const inHero = rect.top <= 0 && rect.bottom > 0;
+      document.body.classList.toggle('project-02-hero-white', inHero);
+    }
+ 
+    window.addEventListener('scroll', updateProject2HeroLogo, { passive: true });
+ 
+    /* ---------- SETA DE SCROLL NA HERO (MOBILE) ---------- */
+    const heroScrollArrow = document.querySelector('.hero-scroll-arrow');
+    if (heroScrollArrow) {
+      heroScrollArrow.addEventListener('click', e => {
+        e.preventDefault();
+        const workEl = document.getElementById('selected-works');
+        if (workEl) workEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+ 
+    /* ---------- BARRA DE TINTAS DA HERO: CLIQUE SEM CONFLITO COM A CORTINA ---------- */
+    const heroPaintBtn = document.querySelector('.hero-paint-link');
+    if (heroPaintBtn) {
+      heroPaintBtn.addEventListener('click', e => {
+        e.preventDefault();
+        heroPaintBtn.classList.add('is-leaving'); /* congela scale/hover */
+        heroPaintBtn.blur();                      /* tira o foco antes da cortina subir */
+        navigateTo('work');
+      });
+    }
+ 
+    /* ---------- MENU LATERAL MOBILE ---------- */
+    const mobileBurger   = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer   = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+ 
+    function setMobileMenu(open) {
+      document.body.classList.toggle('mobile-menu-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (mobileBurger) mobileBurger.setAttribute('aria-expanded', String(open));
+      if (mobileDrawer) mobileDrawer.setAttribute('aria-hidden', String(!open));
+    }
+ 
+    if (mobileBurger) {
+      mobileBurger.addEventListener('click', () => {
+        const isOpen = document.body.classList.contains('mobile-menu-open');
+        setMobileMenu(!isOpen);
+      });
+    }
+ 
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+    }
+ 
+    document.querySelectorAll('.mobile-drawer-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nav;
+        setMobileMenu(false);
+        if (target) navigateTo(target);
+      });
+    });
+ 
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) {
+        setMobileMenu(false);
+      }
+    });
+ 
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 800 && document.body.classList.contains('mobile-menu-open')) {
+        setMobileMenu(false);
+      }
+      updateProject2HeroLogo();
+    });
+ 
+    /* ---------- MENU SUSPENSO COM FUNDO CLARO NO HOVER DO LOGO (DESKTOP) ---------- */
+    let closeMenuTimer = null;
+ 
+    function openTopMenu() {
+      if (window.innerWidth <= 800) return;
+      clearTimeout(closeMenuTimer);
+      siteHeader.classList.add('is-open');
+    }
+ 
+    function scheduleCloseTopMenu() {
+      clearTimeout(closeMenuTimer);
+      closeMenuTimer = setTimeout(() => {
+        siteHeader.classList.remove('is-open');
+      }, 180);
+    }
+ 
+    navZone.addEventListener('pointerenter', openTopMenu);
+    navZone.addEventListener('pointerleave', scheduleCloseTopMenu);
+ 
+    /* ---------- ANIMAÇÃO DE ENTRADA DOS OBJETOS AO ROLAR ---------- */
+    let objectObserver = null;
+ 
+    function observeAnimatedObjects() {
+      const targets = document.querySelectorAll('.view.active .anim-obj');
+      if (objectObserver) objectObserver.disconnect();
+ 
+      if ('IntersectionObserver' in window) {
+        objectObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              objectObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+ 
+        targets.forEach(el => {
+          if (el.classList.contains('in')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.94) {
+            el.classList.add('in');
+          } else {
+            objectObserver.observe(el);
+          }
+        });
+      } else {
+        targets.forEach(el => el.classList.add('in'));
+      }
+    }
+ 
+    /* ---------- RENDER: SELECTED WORKS (HOME + PÁGINA WORK) ---------- */
+    function renderWork() {
+      const card = (p, idx) => `
+        <a class="work-item anim-obj" style="--stagger: ${(idx % 3) * 110}ms;" href="#${p.id}">
+          <div class="work-img${p.hover ? ' has-hover' : ''}">
+            <img src="${p.cover}" alt="${p.title}" loading="lazy" decoding="async" onerror="this.style.opacity=0">
+            ${p.hover ? `<img class="work-img-hover" src="${p.hover}" alt="" loading="lazy" decoding="async">` : ''}
+          </div>
+          <div class="work-cap">
+            <h3 class="work-name">${p.title} <span>(${p.year})</span></h3>
+            <p class="work-cat">${p.category}</p>
+            <p class="work-line">${p.line}</p>
+          </div>
+        </a>`;
+ 
+      const homeGrid = document.getElementById('work-rows');
+      const pageGrid = document.getElementById('work-page-rows');
+ 
+      if (homeGrid) {
+        homeGrid.innerHTML = projects.slice(0, HOME_LIMIT).map(card).join('');
+        bindRandomHoverSwatches(homeGrid);
+      }
+      if (pageGrid) {
+        pageGrid.innerHTML = projects.map(card).join('');
+        bindRandomHoverSwatches(pageGrid);
+      }
+      observeAnimatedObjects();
+    }
+ 
+    /* ---------- RENDER: PÁGINA DO PROJETO ---------- */
+    const REST_LAYOUT = ['wide', 'square', 'wide', 'pair', 'pair', 'wide'];
+ 
+    function heroFallback(img) {
+      const list = JSON.parse(img.dataset.fallbacks || '[]');
+      if (list.length) {
+        img.dataset.fallbacks = JSON.stringify(list.slice(1));
+        img.src = list[0];
+      } else {
+        img.style.opacity = 0;
+      }
+    }
+ 
+    function removeMedia(img) {
+      const fig  = img.closest('.project-media');
+      if (!fig) return;
+      const pair = fig.parentElement;
+      fig.remove();
+      if (pair && pair.classList.contains('pr-pair') && !pair.children.length) pair.remove();
+    }
+ 
+    function renderProject(p) {
+      const i    = projects.indexOf(p);
+      const prev = projects[i - 1];
+      const next = projects[i + 1];
+      const paragraphs = p.description.split('\n\n').map(t => `<p>${t}</p>`).join('');
+ 
+      const fig = (src, cls, k) => `
+        <figure class="project-media ${cls}" style="animation-delay:${k * 0.06}s">
+          <img src="${src}" alt="${p.title} — ${k + 1}" loading="lazy" decoding="async"
+               onerror="removeMedia(this)">
+        </figure>`;
+ 
+      const first3 = p.images.slice(0, 3).map((src, k) => fig(src, '', k)).join('');
+ 
+      const rest = p.images.slice(3);
+      let restHtml = '';
+      for (let n = 0; n < rest.length; ) {
+        const kind = REST_LAYOUT[n] || 'wide';
+        if (kind === 'pair') {
+          restHtml += `<div class="pr-pair">${fig(rest[n], 'pr-tall', n + 3)}${rest[n + 1] ? fig(rest[n + 1], 'pr-tall', n + 4) : ''}</div>`;
+          n += 2;
+        } else {
+          restHtml += fig(rest[n], kind === 'square' ? 'pr-square' : 'pr-wide', n + 3);
+          n += 1;
+        }
+      }
+ 
+      const heroCandidates = [p.hero, p.cover, p.images[0]].filter(Boolean);
+ 
+      const hero = `
+        <div class="project-hero">
+          <img src="${heroCandidates[0]}" alt="${p.title}" decoding="async"
+               data-fallbacks='${JSON.stringify(heroCandidates.slice(1))}'
+               onerror="heroFallback(this)">
+        </div>`;
+ 
+      views.project.innerHTML = `
+        ${hero}
+        <div class="project-wrap">
+          <div class="project-layout">
+            <aside class="project-info">
+              <h1 class="project-title">${p.title}</h1>
+              <p class="project-meta"><span>${p.category}</span><span>${p.year}</span></p>
+              <div class="project-desc">${paragraphs}</div>
+            </aside>
+            <div class="project-gallery">${first3}</div>
+          </div>
+          ${restHtml ? `<div class="project-rest">${restHtml}</div>` : ''}
+          <div class="project-cta"><a class="cta-btn" href="#contact">Let’s Work Together</a></div>
+        </div>`;
+ 
+      arrowPrev.hidden = !prev;
+      arrowNext.hidden = !next;
+      if (prev) arrowPrev.href = '#' + prev.id;
+      if (next) arrowNext.href = '#' + next.id;
+    }
+ 
+    arrowPrev.addEventListener('click', e => {
+      if (arrowPrev.hidden || isTransitioning) return;
+      e.preventDefault();
+      projectNavDirection = 'prev';
+      const targetHash = arrowPrev.getAttribute('href').replace('#', '');
+      if (location.hash === '#' + targetHash) route();
+      else location.hash = targetHash;
+    });
+ 
+    arrowNext.addEventListener('click', e => {
+      if (arrowNext.hidden || isTransitioning) return;
+      e.preventDefault();
+      projectNavDirection = 'next';
+      const targetHash = arrowNext.getAttribute('href').replace('#', '');
+      if (location.hash === '#' + targetHash) route();
+      else location.hash = targetHash;
+    });
+ 
+    /* ---------- RENDER: PLAYGROUND SCATTER GALLERY ---------- */
+    async function renderPlayground() {
+      const gallery = document.getElementById('scatter-gallery');
+      const items = await discoverPlayground();
+      gallery.innerHTML = items.map(item => `
+        <figure class="scatter-item scatter-item--${item.ratio}">
+          <div class="scatter-box">
+            <img src="${item.src}" alt="" loading="lazy" decoding="async" draggable="false"
+                 onerror="this.closest('.scatter-item')?.remove()">
+          </div>
+        </figure>`).join('');
+    }
+ 
+    /* ---------- FORMULÁRIO DE CONTATO ---------- */
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+ 
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+ 
+      if (!name || !email) {
+        contactStatus.textContent = 'Please fill in your name and email.';
+        return;
+      }
+ 
+      const subject = encodeURIComponent(`New inquiry from ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message || '(No message provided)'}`
+      );
+ 
+      contactStatus.textContent = 'Opening your mail client...';
+      window.location.href = `mailto:hello@moisesnascimento.com?subject=${subject}&body=${body}`;
+    });
+ 
+    /* ---------- NAVEGAÇÃO COM CORTINA (SEM ROLAGEM ANIMADA) ---------- */
+    function instantScrollTo(y) {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    }
+ 
+    function showView(name) {
+      current = name;
+      if (name !== 'home' && heroPaintBtn) heroPaintBtn.classList.remove('is-leaving');
+      Object.entries(views).forEach(([key, el]) => el.classList.toggle('active', key === name));
+      document.body.classList.toggle('on-project', name === 'project');
+      if (name !== 'project') activeProjectId = null;
+      if (name === 'about') renderAboutAssets();
+      if (name === 'playground') renderPlayground();
+      observeAnimatedObjects();
+      updateProject2HeroLogo();
+    }
+ 
+    function applyRouteState(from) {
+      const hash = location.hash.replace('#', '');
+      const project = projects.find(p => p.id === hash);
+ 
+      if (project) {
+        if (from === 'home') lastHomeY = window.scrollY;
+        activeProjectId = project.id;
+        renderProject(project);
+        showView('project');
+        instantScrollTo(0);
+        updateProject2HeroLogo();
+      } else if (hash === 'work') {
+        showView('work');
+        instantScrollTo(0);
+      } else if (hash === 'about') {
+        showView('about');
+        instantScrollTo(0);
+      } else if (hash === 'playground') {
+        showView('playground');
+        instantScrollTo(0);
+      } else if (hash === 'contact') {
+        showView('contact');
+        instantScrollTo(0);
+      } else {
+        showView('home');
+        const y = (hash !== 'home' && from === 'project' && lastHomeY != null) ? lastHomeY : 0;
+        instantScrollTo(y);
+      }
+    }
+ 
+    function resetCurtainClasses() {
+      curtain.classList.remove(
+        'enter', 'leave',
+        'project-nav-mode',
+        'nav-next-prep', 'nav-next-enter', 'nav-next-leave',
+        'nav-prev-prep', 'nav-prev-enter', 'nav-prev-leave'
+      );
+    }
+ 
+    function runPageTransition(from, onMidpoint) {
+      clearTransitionTimers();
+      isTransitioning = true;
+ 
+      const dir = projectNavDirection;
+      projectNavDirection = null;
+ 
+      resetCurtainClasses();
+ 
+      const finishMidpointAndLeave = (enterCls, leaveCls) => {
+        const t1 = setTimeout(() => {
+          onMidpoint();
+          const t2 = setTimeout(() => {
+            requestAnimationFrame(() => {
+              curtain.classList.remove(enterCls);
+              curtain.classList.add(leaveCls);
+              const t3 = setTimeout(() => {
+                resetCurtainClasses();
+                isTransitioning = false;
+              }, 460);
+              transitionTimers.push(t3);
+            });
+          }, 70);
+          transitionTimers.push(t2);
+        }, 360);
+        transitionTimers.push(t1);
+      };
+ 
+      if (dir === 'next' || dir === 'prev') {
+        const prepCls  = dir === 'next' ? 'nav-next-prep'  : 'nav-prev-prep';
+        const enterCls = dir === 'next' ? 'nav-next-enter' : 'nav-prev-enter';
+        const leaveCls = dir === 'next' ? 'nav-next-leave' : 'nav-prev-leave';
+ 
+        curtain.classList.add('project-nav-mode', prepCls);
+        void curtain.offsetWidth;
+ 
+        requestAnimationFrame(() => {
+          curtain.classList.remove(prepCls);
+          curtain.classList.add(enterCls);
+        });
+ 
+        finishMidpointAndLeave(enterCls, leaveCls);
+        return;
+      }
+ 
+      void curtain.offsetWidth;
+      requestAnimationFrame(() => {
+        curtain.classList.add('enter');
+      });
+ 
+      finishMidpointAndLeave('enter', 'leave');
+    }
+ 
+    let forceTransition = false;
+ 
+    function route() {
+      const prevView = current;
+      const targetHash = location.hash.replace('#', '');
+      const isProjectTarget = !!projects.find(p => p.id === targetHash);
+      const isProjectToProject = prevView === 'project' && isProjectTarget;
+      const isPageSwap =
+        forceTransition ||
+        isProjectToProject ||
+        (prevView === 'project' && !isProjectTarget) ||
+        (prevView !== 'project' && isProjectTarget) ||
+        PAGE_VIEWS.includes(targetHash) ||
+        (PAGE_VIEWS.includes(prevView) && prevView !== targetHash);
+ 
+      forceTransition = false;
+ 
+      if (isPageSwap) {
+        runPageTransition(prevView, () => applyRouteState(prevView));
+      } else {
+        projectNavDirection = null;
+        applyRouteState(prevView);
+      }
+    }
+ 
+    function navigateTo(view) {
+      siteHeader.classList.remove('is-open');
+      setMobileMenu(false);
+ 
+      projectNavDirection = null;
+      lastHomeY = null;
+ 
+      const targetHash = '#' + view;
+      if (location.hash === targetHash) {
+        forceTransition = true;
+        route();
+        return;
+      }
+ 
+      forceTransition = true;
+      location.hash = view;
+    }
+ 
+    /* ---------- PROTEÇÃO DAS IMAGENS ---------- */
+    const PROTECTED_SELECTOR = 'img, video, .work-img, .project-media, .project-hero, .scatter-box, .photobooth, .hero, .mini-paint';
+ 
+    ['contextmenu', 'dragstart'].forEach(ev => {
+      document.addEventListener(ev, e => {
+        if (e.target.closest && e.target.closest(PROTECTED_SELECTOR)) e.preventDefault();
+      });
+    });
+ 
+    document.querySelectorAll('img').forEach(img => { img.draggable = false; });
+ 
+    new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      (n.matches('img') ? [n] : [...n.querySelectorAll('img')]).forEach(img => { img.draggable = false; });
+    }))).observe(document.body, { childList: true, subtree: true });
+ 
+    window.addEventListener('hashchange', route);
+ 
+    bindRandomHoverSwatches(document);
+ 
+    const opensProjectDirectly = /^projeto-\d+$/.test(location.hash.replace('#', ''));
+    if (!opensProjectDirectly) applyRouteState('home');
+ 
+    discoverProjects().then(list => {
+      projects = list;
+      renderWork();
+      if (opensProjectDirectly) applyRouteState('home');
+    });
+  </script>
+ 
+</body>
+</html>
