@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moisés Nascimento — Graphic Designer & Art Director</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,6 +49,7 @@
     @media (max-width: 800px) {
       :root {
         --bg-transition: url('assets/imagem-transicao-mobile.jpg');
+        --bg-project-transition: url('assets/transicao-navegacao-projetos-mobile.jpg');
       }
     }
  
@@ -400,6 +402,8 @@
       }
  
       .mobile-drawer-link {
+        display: block;
+        text-decoration: none;
         background: transparent;
         border: 0;
         padding: 4px 0;
@@ -461,6 +465,7 @@
       height: 100svh;
       min-height: 540px;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: 1fr auto 1fr;
       align-items: center;
       justify-items: center;
@@ -578,7 +583,8 @@
         transform: none;
       }
       .hero-paint-img {
-        width: min(86vw, 420px);
+        /* nunca maior que a área útil (evita empurrar o grid para a direita) */
+        width: min(calc(100vw - (2 * var(--gutter)) - 32px), 420px);
       }
       .hero-bottom {
         align-self: end;
@@ -716,6 +722,11 @@
       max-width: 34em;
       font-size: clamp(13px, 2.2cqw, 15px);
       font-weight: 500;
+    }
+
+    /* mobile: vitrine (Home e Work) mostra apenas título e categoria */
+    @media (max-width: 800px) {
+      .work-line { display: none; }
     }
  
     /* ---------- FECHO DA HOME (ABOUT -> WORK WITH ME -> WHAT I DO -> FOLLOW ME) ---------- */
@@ -879,6 +890,8 @@
     }
  
     .about-flow p.about-contact-wrap {
+      /* mesma largura em px dos outros parágrafos (26 x o corpo do texto), para alinhar à esquerda */
+      max-width: calc(26 * var(--flow-fs));
       margin-top: clamp(48px, 6vw, 88px);
       font-size: clamp(22px, 2.5vw, 40px);
       font-weight: 700;
@@ -1094,7 +1107,7 @@
     }
  
     .playground-header {
-      margin-bottom: clamp(64px, 8vw, 128px);
+      margin-bottom: clamp(40px, 5vw, 80px);
       text-align: center;
     }
  
@@ -1105,78 +1118,47 @@
       line-height: 0.95;
     }
  
-    .scatter-gallery {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(120px, 15vw, 260px);
+    /* grade do Playground (linhas invisíveis): 3 por linha; cada imagem fica
+       centralizada e contida na sua célula, qualquer que seja a proporção dela */
+    .scatter-frame {
       width: 100%;
+      overflow: hidden;
+    }
+
+    .scatter-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       margin: 0;
     }
- 
+
+    @media (min-width: 560px)  { .scatter-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
     .scatter-item {
-      width: 100%;
+      position: relative;
       margin: 0;
+      aspect-ratio: 1 / 1;
       pointer-events: none;
       user-select: none;
     }
- 
-    .scatter-item:nth-child(odd)  { align-self: flex-start; width: 78%; }
-    .scatter-item:nth-child(even) { align-self: flex-end;   width: 66%; }
- 
+
     .scatter-box {
-      position: relative;
-      width: 100%;
-      background-color: #111111;
-      overflow: hidden;
+      position: absolute;
+      inset: 7%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
- 
+
     .scatter-box img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       display: block;
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
-    }
- 
-    .scatter-item--landscape .scatter-box { aspect-ratio: 16 / 10; }
-    .scatter-item--wide .scatter-box      { aspect-ratio: 16 / 9; }
-    .scatter-item--square .scatter-box    { aspect-ratio: 4 / 4; }
-    .scatter-item--portrait .scatter-box  { aspect-ratio: 4 / 5; }
- 
-    @media (min-width: 820px) {
-      .scatter-item:nth-child(6n + 1) {
-        align-self: flex-start;
-        width: clamp(260px, 30%, 520px);
-        margin-left: 0;
-      }
-      .scatter-item:nth-child(6n + 2) {
-        align-self: flex-end;
-        width: clamp(300px, 38%, 640px);
-        margin-right: 0;
-      }
-      .scatter-item:nth-child(6n + 3) {
-        align-self: center;
-        width: clamp(320px, 44%, 740px);
-      }
-      .scatter-item:nth-child(6n + 4) {
-        align-self: flex-start;
-        width: clamp(240px, 26%, 440px);
-        margin-left: 22%;
-      }
-      .scatter-item:nth-child(6n + 5) {
-        align-self: flex-end;
-        width: clamp(260px, 32%, 540px);
-        margin-right: 16%;
-      }
-      .scatter-item:nth-child(6n) {
-        align-self: flex-start;
-        width: clamp(300px, 36%, 600px);
-        margin-left: 6%;
-      }
     }
  
     /* ---------- PÁGINA CONTACT (FORMULÁRIO NA MESMA ESTÉTICA) ---------- */
@@ -1302,9 +1284,31 @@
       color: rgba(24, 24, 24, 0.78);
     }
  
+    .contact-figure {
+      margin-top: clamp(32px, 4vw, 56px);
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+      background: rgba(24, 24, 24, 0.06);
+    }
+
+    .contact-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
     @media (max-width: 850px) {
       .contact-intro,
       .contact-form { grid-column: 1 / -1; }
+
+      /* mobile: retângulo baixo, dentro das margens, para os campos aparecerem logo */
+      .contact-figure {
+        aspect-ratio: 2 / 1;
+        margin-top: 24px;
+      }
     }
  
     /* ---------- RODAPÉ CURTO TRANSPARENTE + TINTA DO RODAPÉ ---------- */
@@ -1400,6 +1404,7 @@
       <button type="button" class="mobile-drawer-link" data-nav="about">About</button>
       <button type="button" class="mobile-drawer-link" data-nav="playground">Playground</button>
       <button type="button" class="mobile-drawer-link" data-nav="contact">Contact</button>
+      <a class="mobile-drawer-link" href="https://www.instagram.com/nascimento__moises/" target="_blank" rel="noopener noreferrer">Instagram</a>
     </nav>
   </aside>
  
@@ -1550,7 +1555,7 @@
       <div class="playground-header">
         <h1 class="playground-title">Playground</h1>
       </div>
-      <div id="scatter-gallery" class="scatter-gallery"></div>
+      <div class="scatter-frame"><div id="scatter-gallery" class="scatter-gallery"></div></div>
     </section>
  
     <!-- CONTACT: FORMULÁRIO -->
@@ -1562,6 +1567,10 @@
           <p class="contact-copy">
             Let's talk about your next project and how we can make it happen.
           </p>
+          <figure class="contact-figure">
+            <img src="assets/contact.jpg" alt="" loading="lazy" decoding="async" draggable="false"
+                 onerror="this.closest('.contact-figure')?.remove()">
+          </figure>
         </div>
  
         <form id="contact-form" class="contact-form" novalidate>
@@ -1693,6 +1702,7 @@
         cover:  `${base}-vitrine.jpg`,
         hover:  hasHover ? `${base}-vitrine-hover.jpg` : null,
         hero:   `${base}-full.jpg`,
+        heroMobile: `${base}-full-mobile.jpg`,
         images: Array.from({ length: IMAGES_PER_PROJECT }, (_, i) => `${base}-imagem${i + 1}.jpg`)
       };
     };
@@ -1789,25 +1799,32 @@
  
     /* ---------- PLAYGROUND (SISTEMA AUTOMÁTICO: playground1.jpg, playground2.jpg...) ---------- */
     const PLAYGROUND_DIR    = 'assets';
-    const PLAYGROUND_RATIOS = ['landscape', 'portrait', 'wide', 'square', 'landscape'];
     const PLAYGROUND_BATCH  = 12;
     const PLAYGROUND_MAX    = 300;
     let playgroundItems = [];
     let playgroundLoaded = false;
  
+    /* carrega a imagem e devolve o tamanho real dela (ou null se não existir) */
+    const probeImage = src => new Promise(resolve => {
+      const img = new Image();
+      img.onload  = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+
     async function discoverPlayground() {
       if (playgroundLoaded) return playgroundItems;
       const found = [];
       for (let start = 1; start <= PLAYGROUND_MAX; start += PLAYGROUND_BATCH) {
         const nums = Array.from({ length: PLAYGROUND_BATCH }, (_, i) => start + i);
-        const hits = await Promise.all(nums.map(n => imageExists(`${PLAYGROUND_DIR}/playground${n}.jpg`)));
-        const batch = nums.filter((_, i) => hits[i]);
+        const hits = await Promise.all(nums.map(n => probeImage(`${PLAYGROUND_DIR}/playground${n}.jpg`)));
+        const batch = nums.map((n, i) => hits[i] ? { n, ...hits[i] } : null).filter(Boolean);
         if (!batch.length) break;
         found.push(...batch);
       }
-      playgroundItems = found.map((n, i) => ({
+      playgroundItems = found.map(({ n, w, h }) => ({
         src: `${PLAYGROUND_DIR}/playground${n}.jpg`,
-        ratio: PLAYGROUND_RATIOS[i % PLAYGROUND_RATIOS.length]
+        w, h
       }));
       playgroundLoaded = true;
       return playgroundItems;
@@ -1850,6 +1867,8 @@
     preloadCurtainMobile.src = 'assets/imagem-transicao-mobile.jpg';
     const preloadCurtainProjectNav = new Image();
     preloadCurtainProjectNav.src = 'assets/transicao-navegacao-projetos.jpg';
+    const preloadCurtainProjectNavMobile = new Image();
+    preloadCurtainProjectNavMobile.src = 'assets/transicao-navegacao-projetos-mobile.jpg';
  
     /* ---------- LOGO ESCURO NA HERO CLARA + BRANCO NO HERO DO PROJETO 02 ---------- */
     function updateHomeHeroLogo() {
@@ -2022,6 +2041,16 @@
     /* ---------- RENDER: PÁGINA DO PROJETO ---------- */
     const REST_LAYOUT = ['wide', 'square', 'wide', 'pair', 'pair', 'wide'];
  
+    /* mobile usa projetoN-full-mobile.jpg; se não existir, cai no -full.jpg normal */
+    const mobileMQ = window.matchMedia('(max-width: 800px)');
+
+    function heroCandidatesFor(p) {
+      const list = mobileMQ.matches
+        ? [p.heroMobile, p.hero, p.cover, p.images[0]]
+        : [p.hero, p.cover, p.images[0]];
+      return list.filter(Boolean);
+    }
+
     function heroFallback(img) {
       const list = JSON.parse(img.dataset.fallbacks || '[]');
       if (list.length) {
@@ -2032,6 +2061,18 @@
       }
     }
  
+    /* se a janela cruzar o limite mobile/desktop com um projeto aberto, troca a imagem do topo */
+    mobileMQ.addEventListener('change', () => {
+      const img = views.project && views.project.querySelector('.project-hero img');
+      if (!img) return;
+      const p = projects.find(x => String(x.n) === img.dataset.projectN);
+      if (!p) return;
+      const list = heroCandidatesFor(p);
+      img.style.opacity = '';
+      img.dataset.fallbacks = JSON.stringify(list.slice(1));
+      img.src = list[0];
+    });
+
     function removeMedia(img) {
       const fig  = img.closest('.project-media');
       if (!fig) return;
@@ -2067,11 +2108,11 @@
         }
       }
  
-      const heroCandidates = [p.hero, p.cover, p.images[0]].filter(Boolean);
+      const heroCandidates = heroCandidatesFor(p);
  
       const hero = `
         <div class="project-hero">
-          <img src="${heroCandidates[0]}" alt="${p.title}" decoding="async"
+          <img src="${heroCandidates[0]}" alt="${p.title}" decoding="async" data-project-n="${p.n}"
                data-fallbacks='${JSON.stringify(heroCandidates.slice(1))}'
                onerror="heroFallback(this)">
         </div>`;
@@ -2120,7 +2161,7 @@
       const gallery = document.getElementById('scatter-gallery');
       const items = await discoverPlayground();
       gallery.innerHTML = items.map(item => `
-        <figure class="scatter-item scatter-item--${item.ratio}">
+        <figure class="scatter-item">
           <div class="scatter-box">
             <img src="${item.src}" alt="" loading="lazy" decoding="async" draggable="false"
                  onerror="this.closest('.scatter-item')?.remove()">
