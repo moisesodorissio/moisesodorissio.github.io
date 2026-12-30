@@ -25,7 +25,7 @@
       --bg-transition: url('assets/imagem-trasicao.jpg');
  
       /* imagem de transição lateral entre projetos */
-      --bg-project-transition: url('assets/transicao-navegacao-projetos.jpg');
+      --bg-project-transition: url('assets/transicao-navegacao-projetos.jpg'), url('assets/transicao-navegacao-projetos.jpeg');
  
       /* proporção horizontal padrão dos cards e mídias de projeto */
       --card-ratio: 16 / 10;
@@ -1460,6 +1460,47 @@
     @media (min-width: 801px) {
       .paintbar.is-above .paint-caption { top: auto; bottom: 100%; padding: 0 0 clamp(28px, 3.5vw, 60px); }
     }
+
+    /* ---------- FUNDO DA PÁGINA ABOUT ---------- */
+    body:has(#view-about.active) {
+      background: url('assets/fundo-site-branco.jpg') center / cover fixed;
+    }
+    @media (max-width: 800px), (pointer: coarse) {
+      /* celulares não fixam o fundo direito: usa uma camada própria */
+      body:has(#view-about.active) { background: none; }
+      body:has(#view-about.active)::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url('assets/fundo-site-branco.jpg') center / cover;
+      }
+    }
+
+    /* ---------- PROTEÇÃO: toque longo, escudo preto, ampliação e impressão ---------- */
+    img, video, .project-media {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #privacy-shield, #image-viewer {
+      position: fixed;
+      inset: 0;
+      display: none;
+    }
+    #privacy-shield { z-index: 2147483647; background: #000; }
+    #privacy-shield.on { display: block; }
+    #image-viewer {
+      z-index: 200;
+      background: #111 center / contain no-repeat;
+      touch-action: none;
+    }
+    #image-viewer.on { display: block; }
+    @media print {
+      html { background: #000; }
+      body { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -2649,8 +2690,8 @@
     }
  
     arrowPrev.addEventListener('click', e => {
-      if (arrowPrev.hidden || isTransitioning) return;
       e.preventDefault();
+      if (arrowPrev.hidden || isTransitioning) return;
       projectNavDirection = 'prev';
       const targetHash = arrowPrev.getAttribute('href').replace('#', '');
       if (location.hash === '#' + targetHash) route();
@@ -2658,8 +2699,8 @@
     });
  
     arrowNext.addEventListener('click', e => {
-      if (arrowNext.hidden || isTransitioning) return;
       e.preventDefault();
+      if (arrowNext.hidden || isTransitioning) return;
       projectNavDirection = 'next';
       const targetHash = arrowNext.getAttribute('href').replace('#', '');
       if (location.hash === '#' + targetHash) route();
@@ -2827,7 +2868,12 @@
         (PAGE_VIEWS.includes(prevView) && prevView !== targetHash);
  
       forceTransition = false;
- 
+
+      if (isProjectToProject && targetHash !== activeProjectId && !projectNavDirection) {
+        const pos = id => projects.findIndex(p => p.id === id);
+        projectNavDirection = pos(targetHash) > pos(activeProjectId) ? 'next' : 'prev';
+      }
+
       if (isPageSwap) {
         runPageTransition(prevView, () => applyRouteState(prevView));
       } else {
@@ -2859,8 +2905,48 @@
  
     ['contextmenu', 'dragstart'].forEach(ev => {
       document.addEventListener(ev, e => {
-        if (e.target.closest && e.target.closest(PROTECTED_SELECTOR)) e.preventDefault();
+        /* bloqueia no site todo, menos nos campos do formulário */
+        if (!(e.target.closest && e.target.closest('input, textarea'))) e.preventDefault();
       });
+    });
+
+    /* escudo preto: some quando a pessoa volta para o site */
+    const shield = document.createElement('div');
+    shield.id = 'privacy-shield';
+    document.body.appendChild(shield);
+    const showShield = () => shield.classList.add('on');
+    const hideShield = () => shield.classList.remove('on');
+    window.addEventListener('blur', showShield);
+    window.addEventListener('focus', hideShield);
+    shield.addEventListener('click', hideShield);
+    document.addEventListener('visibilitychange', () => document.hidden ? showShield() : hideShield());
+
+    ['keydown', 'keyup'].forEach(ev => document.addEventListener(ev, e => {
+      const key = String(e.key).toLowerCase();
+      if (key === 'printscreen' || (e.metaKey && e.shiftKey)) {
+        showShield();
+        if (navigator.clipboard) navigator.clipboard.writeText('').catch(() => {});
+        setTimeout(() => { if (document.hasFocus()) hideShield(); }, 1500);
+      }
+      /* salvar, imprimir e ver código-fonte */
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].includes(key)) e.preventDefault();
+    }));
+
+    /* toque para ampliar: só no celular/tablet e só nas imagens internas dos projetos.
+       A imagem vai como fundo, para não aparecer a opção de salvar. */
+    const viewer = document.createElement('div');
+    viewer.id = 'image-viewer';
+    document.body.appendChild(viewer);
+    const closeViewer = () => { viewer.classList.remove('on'); viewer.style.backgroundImage = ''; };
+    viewer.addEventListener('click', closeViewer);
+    window.addEventListener('hashchange', closeViewer);
+    document.addEventListener('click', e => {
+      if (!window.matchMedia('(max-width: 800px), (pointer: coarse)').matches) return;
+      const figure = e.target.closest && e.target.closest('.project-media');
+      const img = figure && figure.querySelector('img');
+      if (!img) return;
+      viewer.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+      viewer.classList.add('on');
     });
  
     document.querySelectorAll('img, video').forEach(el => { el.draggable = false; });
