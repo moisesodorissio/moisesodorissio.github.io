@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moisés Nascimento — Graphic Designer & Art Director</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+ 
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --paper-fallback: #F3F2EE;
+      --ink-black: #181818;
+      --ink-white: #FFFFFF;
+ 
+      /* fundo inicial da Hero section */
+      --bg-hero: url('assets/fundo-pagina-about.jpg');
+ 
+      /* imagem de transição entre páginas */
+      --bg-transition: url('assets/imagem-trasicao.jpg');
+ 
+      /* imagem de transição lateral entre projetos */
+      --bg-project-transition: url('assets/transicao-navegacao-projetos.jpg');
+ 
+      /* proporção horizontal padrão dos cards e mídias de projeto */
+      --card-ratio: 16 / 10;
+ 
+      /* camada colorida aleatória no hover (apenas imagens de Selected Works) */
+      --swatch-tint: #002165;
+      --swatch-opacity: 0.52;
+ 
+      /* topo */
+      --edge: 24px;
+      --logo-h: 34px;
+      --header-h: calc(var(--edge) + var(--logo-h) + 22px);
+ 
+      --gutter: clamp(20px, 4vw, 72px);
+      --project-top: calc(var(--header-h) + 20px);
+ 
+      /* tipografia de destaque */
+      --track-display: -0.035em;
+    }
+ 
+    @media (max-width: 800px) {
+      :root {
+        --bg-transition: url('assets/imagem-transicao-mobile.jpg');
+        --bg-project-transition: url('assets/transicao-navegacao-projetos-mobile.jpg');
+      }
+    }
+ 
+    @media (max-width: 500px) {
+      :root { --edge: 18px; --logo-h: 26px; }
+    }
+ 
+    html {
+      scroll-behavior: auto;
+    }
+ 
+    body {
+      position: relative;
+      background-color: var(--paper-fallback);
+      color: var(--ink-black);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+ 
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; font-weight: inherit; color: inherit; }
+ 
+    /* ---------- PROTEÇÃO DAS IMAGENS: não arrastam, não selecionam, não recebem clique ---------- */
+    img, video {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+    }
+ 
+    .work-img, .project-media, .project-hero, .scatter-box, .photobooth {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+ 
+    /* ---------- CORTINA DE TRANSIÇÃO ENTRE PÁGINAS ---------- */
+    #page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: #111111;
+      background-image: var(--bg-transition);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      transform: translate3d(0, 100%, 0);
+      opacity: 0;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+ 
+    #page-curtain.enter {
+      opacity: 1;
+      transform: translate3d(0, 0%, 0);
+      transition: transform 0.36s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+    }
+ 
+    #page-curtain.leave {
+      opacity: 1;
+      transform: translate3d(0, -100%, 0);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.1s;
+    }
+ 
+    /* transição lateral entre projetos */
+    #page-curtain.project-nav-mode {
+      background-image: var(--bg-project-transition);
+    }
+ 
+    #page-curtain.project-nav-mode.nav-next-prep {
+      transition: none;
+      opacity: 0;
+      transform: translate3d(100%, 0, 0);
+    }
+ 
+    #page-curtain.project-nav-mode.nav-next-enter {
+      opacity: 1;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+    }
+ 
+    #page-curtain.project-nav-mode.nav-next-leave {
+      opacity: 1;
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.1s;
+    }
+ 
+    #page-curtain.project-nav-mode.nav-prev-prep {
+      transition: none;
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+    }
+ 
+    #page-curtain.project-nav-mode.nav-prev-enter {
+      opacity: 1;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.2s ease;
+    }
+ 
+    #page-curtain.project-nav-mode.nav-prev-leave {
+      opacity: 1;
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.1s;
+    }
+ 
+    /* ---------- TOPO FIXO + PAINEL CLARO DESLIZANTE (DESKTOP) ---------- */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: var(--edge) 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: transparent;
+      pointer-events: none;
+    }
+ 
+    .header-backdrop {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: calc(var(--header-h) + 58px);
+      background: rgba(247, 246, 242, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(24, 24, 24, 0.08);
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+    }
+ 
+    header.is-open .header-backdrop,
+    header:focus-within .header-backdrop {
+      transform: translateY(0);
+      opacity: 1;
+    }
+ 
+    .brand-nav-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+    }
+ 
+    .logo-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      transition: opacity 0.25s ease, filter 0.3s ease;
+    }
+    .logo-btn:hover { opacity: 0.72; }
+    .logo-img {
+      height: var(--logo-h);
+      width: auto;
+      display: block;
+      transition: filter 0.3s ease;
+    }
+ 
+    /* logo escuro sobre a hero clara */
+    body.hero-light-mode .logo-img {
+      filter: none;
+    }
+ 
+    /* logo branco apenas durante o hero section do projeto 02 */
+    body.project-02-hero-white .logo-img {
+      filter: brightness(0) invert(1);
+    }
+ 
+    body.project-02-hero-white header.is-open .logo-img {
+      filter: none;
+    }
+ 
+    .glass-menu {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(28px, 5vw, 76px);
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 0.24s ease,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.34s;
+    }
+ 
+    header.is-open .glass-menu,
+    header:focus-within .glass-menu {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        opacity 0.28s ease 0.05s,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+        visibility 0s;
+    }
+ 
+    /* menu do topo: maiúscula só na primeira letra (Work, About...) */
+    .glass-menu-btn {
+      background: transparent;
+      border: 0;
+      padding: 6px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+      white-space: nowrap;
+    }
+ 
+    .glass-menu-btn:hover,
+    .glass-menu-btn:focus-visible {
+      opacity: 0.45;
+    }
+ 
+    /* ---------- MENU HAMBÚRGUER TRADICIONAL + DRAWER LATERAL (MOBILE) ---------- */
+    .mobile-burger,
+    .mobile-drawer,
+    .mobile-drawer-backdrop {
+      display: none;
+    }
+ 
+    @media (max-width: 800px) {
+      header.is-open .header-backdrop,
+      header:focus-within .header-backdrop {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+ 
+      .glass-menu {
+        display: none !important;
+      }
+ 
+      .mobile-burger {
+        position: fixed;
+        top: calc(var(--edge) - 7px);
+        left: 14px;
+        z-index: 70;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+ 
+      .mobile-burger-line {
+        position: absolute;
+        width: 20px;
+        height: 1.8px;
+        background-color: var(--ink-black);
+        border-radius: 2px;
+        pointer-events: none;
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.2s ease;
+      }
+ 
+      .mobile-burger-line--top { transform: translateY(-5.5px); }
+      .mobile-burger-line--mid { transform: translateY(0); }
+      .mobile-burger-line--bot { transform: translateY(5.5px); }
+ 
+      body.mobile-menu-open .mobile-burger-line--top {
+        transform: translateY(0) rotate(45deg);
+      }
+ 
+      body.mobile-menu-open .mobile-burger-line--mid {
+        opacity: 0;
+        transform: scaleX(0.3);
+      }
+ 
+      body.mobile-menu-open .mobile-burger-line--bot {
+        transform: translateY(0) rotate(-45deg);
+      }
+ 
+      .mobile-drawer-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(17, 17, 17, 0.36);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+ 
+      body.mobile-menu-open .mobile-drawer-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+      }
+ 
+      .mobile-drawer {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 60;
+        width: min(78vw, 320px);
+        padding: 96px 28px 40px;
+        background: #F7F6F2;
+        border-right: 1px solid rgba(24, 24, 24, 0.08);
+        transform: translateX(-100%);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0.36s;
+      }
+ 
+      body.mobile-menu-open .mobile-drawer {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s;
+      }
+ 
+      .mobile-drawer-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+ 
+      .mobile-drawer-link {
+        display: block;
+        text-decoration: none;
+        background: transparent;
+        border: 0;
+        padding: 4px 0;
+        text-align: left;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink-black);
+        cursor: pointer;
+        transition: opacity 0.22s ease;
+      }
+ 
+      .mobile-drawer-link:hover,
+      .mobile-drawer-link:focus-visible {
+        opacity: 0.5;
+      }
+    }
+ 
+    /* ---------- VIEWS & TRANSIÇÃO DE OBJETOS AO ROLAR ---------- */
+    main {
+      flex: 1;
+      display: block;
+      width: 100%;
+      padding-top: var(--header-h);
+    }
+ 
+    .view { display: none; }
+    .view.active { display: block; }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .anim-obj {
+      opacity: 0;
+      transform: translateY(32px);
+      transition:
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger, 0ms);
+    }
+    .anim-obj.in {
+      opacity: 1;
+      transform: none;
+    }
+ 
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+ 
+    /* ---------- HOME: HERO (FIEL ÀS REFERÊNCIAS DESKTOP E MOBILE) ---------- */
+    .hero {
+      position: relative;
+      margin-top: calc(var(--header-h) * -1);
+      height: 100vh;
+      height: 100svh;
+      min-height: 540px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr auto 1fr;
+      align-items: center;
+      justify-items: center;
+      padding: calc(var(--edge) + var(--logo-h) + 28px) var(--gutter) clamp(56px, 8.5vh, 92px);
+      background-color: var(--paper-fallback);
+      background-image: var(--bg-hero);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+ 
+    .hero-top {
+      align-self: start;
+      padding-top: clamp(8px, 1.8vh, 22px);
+      text-align: center;
+    }
+ 
+    .hero-roles {
+      font-size: clamp(16px, 1.45vw, 24px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-align: center;
+      color: var(--ink-black);
+    }
+ 
+    .hero-paint-link {
+      background: transparent;
+      border: 0;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      /* camada própria na GPU: o scale não força re-rasterizar o PNG durante a cortina */
+      will-change: transform;
+      backface-visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    /* hover só em dispositivos com mouse (no mobile o hover "gruda" após o toque e causa o bug) */
+    @media (hover: hover) and (pointer: fine) {
+      .hero-paint-link:hover {
+        transform: scale(1.025);
+      }
+    }
+ 
+    /* ao clicar: congela o botão para não animar junto com a cortina de transição */
+    .hero-paint-link.is-leaving,
+    .hero-paint-link.is-leaving:hover,
+    .hero-paint-link.is-leaving:focus,
+    .hero-paint-link.is-leaving:focus-visible {
+      transform: none !important;
+      transition: none !important;
+    }
+ 
+    .hero-paint-img {
+      width: clamp(280px, 46vw, 660px);
+      height: auto;
+      display: block;
+    }
+ 
+    .hero-bottom {
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      padding-bottom: clamp(22px, 3.6vh, 46px);
+    }
+ 
+    .hero-statement {
+      font-size: clamp(14.5px, 1.2vw, 19.5px);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--ink-black);
+    }
+ 
+    .hero-scroll-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 30px;
+      color: var(--ink-black);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+ 
+    .hero-scroll-arrow:hover,
+    .hero-scroll-arrow:focus-visible {
+      transform: translateY(3px);
+      opacity: 0.6;
+    }
+ 
+    @media (max-width: 800px) {
+      .hero {
+        padding: calc(var(--edge) + var(--logo-h) + 20px) var(--gutter) clamp(26px, 5vh, 48px);
+      }
+      .hero-top {
+        align-self: center;
+        padding-top: 0;
+      }
+      .hero-roles {
+        font-size: clamp(24px, 6.8vw, 32px);
+        line-height: 1.12;
+      }
+      .hero-paint-link:hover,
+      .hero-paint-link:focus-visible {
+        transform: none;
+      }
+      .hero-paint-img {
+        /* nunca maior que a área útil (evita empurrar o grid para a direita) */
+        width: min(calc(100vw - (2 * var(--gutter)) - 32px), 420px);
+      }
+      .hero-bottom {
+        align-self: end;
+        gap: 16px;
+        padding-bottom: clamp(12px, 3vh, 28px);
+      }
+      .hero-statement {
+        max-width: 28ch;
+        font-size: clamp(15px, 4.3vw, 19px);
+        line-height: 1.26;
+      }
+      .hero-scroll-arrow {
+        display: inline-flex;
+      }
+    }
+ 
+    /* ---------- LINKS DE TEXTO COM HOVER SIMPLES DE OPACIDADE (SEM AUMENTAR) ---------- */
+    .subtle-link {
+      color: inherit;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .subtle-link:hover,
+    .subtle-link:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .email-link {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+ 
+    /* ---------- GRID DE TRABALHOS (Selected Works, página Work e página About) ---------- */
+    #selected-works {
+      padding: clamp(92px, 11vw, 160px) var(--gutter) 0;
+    }
+ 
+    #view-work {
+      padding: clamp(56px, 7vw, 110px) var(--gutter) clamp(110px, 14vw, 180px);
+    }
+ 
+    .work-title {
+      font-size: clamp(28px, 6.58vw, 123px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      margin-bottom: clamp(44px, 5.5vw, 96px);
+      text-align: center;
+    }
+ 
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(20px, 2.5vw, 40px);
+      row-gap: clamp(48px, 6vw, 96px);
+      align-items: start;
+    }
+ 
+    @media (max-width: 800px) {
+      .work-grid { grid-template-columns: 1fr; row-gap: 44px; }
+    }
+ 
+    /* botão "See All Projects" depois da vitrine */
+    .work-more {
+      margin-top: clamp(48px, 6vw, 96px);
+      text-align: center;
+    }
+ 
+    .work-item { display: block; container-type: inline-size; }
+ 
+    .work-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--card-ratio);
+      overflow: hidden;
+      background: rgba(24, 24, 24, 0.07);
+    }
+ 
+    .work-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--swatch-tint);
+      opacity: 0;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      transition: opacity 0.34s ease;
+    }
+ 
+    .work-img img,
+    .work-img video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    a.work-item:hover .work-img::after {
+      opacity: var(--swatch-opacity);
+    }
+ 
+    a.work-item:hover .work-img img,
+    a.work-item:hover .work-img video {
+      transform: scale(1.02);
+    }
+ 
+    /* vitrine com imagem/vídeo de hover: troca de mídia, sem a camada colorida */
+    .work-img .work-img-hover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+ 
+    a.work-item:hover .work-img-hover { opacity: 1; }
+    .work-img.has-hover::after { display: none; }
+ 
+    .work-cap { padding-top: 14px; }
+    .work-name {
+      font-size: clamp(14px, 2.6cqw, 19px);
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    .work-name span { font-weight: 500; }
+    .work-cat {
+      margin-top: 4px;
+      font-size: clamp(12px, 2cqw, 14px);
+      font-weight: 500;
+      color: rgba(24, 24, 24, 0.55);
+    }
+    .work-line {
+      margin-top: 12px;
+      max-width: 34em;
+      font-size: clamp(13px, 2.2cqw, 15px);
+      font-weight: 500;
+    }
+
+    /* mobile: vitrine (Home e Work) mostra apenas título e categoria */
+    @media (max-width: 800px) {
+      .work-line { display: none; }
+    }
+ 
+    /* ---------- FECHO DA HOME (ABOUT -> WORK WITH ME -> WHAT I DO -> FOLLOW ME) ---------- */
+    .closing {
+      padding: clamp(88px, 11vw, 148px) var(--gutter) clamp(96px, 12vw, 150px);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(40px, 5vw, 68px);
+    }
+ 
+    .closing-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(16px, 2vw, 32px);
+      align-items: baseline;
+    }
+ 
+    .closing-row .label {
+      grid-column: 1 / span 3;
+      padding-top: 2px;
+    }
+ 
+    .closing-row .closing-content {
+      grid-column: 5 / -1;
+      max-width: 56em;
+    }
+ 
+    .closing p,
+    .closing li {
+      font-size: clamp(15px, 1.25vw, 20px);
+      font-weight: 500;
+      line-height: 1.5;
+      list-style: none;
+    }
+ 
+    .closing li + li { margin-top: 8px; }
+    .closing-content p + p { margin-top: 1em; }
+ 
+    .closing .closing-light p {
+      font-weight: 400;
+    }
+ 
+    .closing-row.about-row {
+      --stmt-fs: clamp(28px, 3.6vw, 64px);
+      align-items: start;
+    }
+ 
+    .closing-row.about-row .label {
+      padding-top: calc(var(--stmt-fs) * 0.1868 - 2.9px);
+    }
+ 
+    .closing-row.about-row .closing-content {
+      max-width: none;
+    }
+ 
+    .closing .about-statement {
+      font-size: var(--stmt-fs);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      max-width: 18em;
+      text-wrap: balance;
+    }
+ 
+    .closing .about-cta {
+      display: inline-block;
+      margin-top: clamp(24px, 2.6vw, 40px);
+      font-size: clamp(14px, 1.15vw, 18px);
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+ 
+    @media (max-width: 800px) {
+      .closing-row {
+        row-gap: 10px;
+      }
+      .closing-row .label,
+      .closing-row .closing-content {
+        grid-column: 1 / -1;
+      }
+      .closing-row.about-row .label {
+        padding-top: 2px;
+      }
+    }
+ 
+    /* ---------- PÁGINA ABOUT (SEPARADA) ---------- */
+    #view-about {
+      padding: clamp(56px, 8vw, 120px) var(--gutter) 0;
+    }
+ 
+    .about-hero-text {
+      font-size: clamp(24px, 4.5vw, 83px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      max-width: 13em;
+      margin: 0 auto;
+      text-align: center;
+      text-wrap: balance;
+    }
+ 
+    @media (max-width: 800px) {
+      #view-about {
+        padding-top: clamp(44px, 8vw, 72px);
+      }
+      .about-hero-text {
+        max-width: 10.5em;
+        font-size: clamp(34px, 9.6vw, 50px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+      }
+    }
+ 
+    .photobooth {
+      width: fit-content;
+      max-width: calc(100% - 2 * var(--gutter));
+      margin: clamp(120px, 15vw, 260px) auto 0;
+    }
+ 
+    .photobooth[hidden] {
+      display: none;
+    }
+ 
+    /* a foto mantém a proporção original (vertical, horizontal ou quadrada) */
+    .photobooth img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(100%, 720px);
+      max-height: clamp(280px, 30vw, 500px);
+    }
+ 
+    @media (max-width: 850px) {
+      .photobooth img { max-height: 340px; }
+    }
+ 
+    .about-flow {
+      --flow-fs: clamp(22px, 3.1vw, 56px);
+      margin-top: clamp(100px, 13vw, 230px);
+      padding-bottom: clamp(96px, 12vw, 156px);
+      text-align: left;
+    }
+ 
+    .about-flow p {
+      font-size: var(--flow-fs);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      max-width: 26em;
+      margin-left: auto;
+      margin-right: auto;
+    }
+ 
+    .about-flow p + p {
+      margin-top: clamp(32px, 4vw, 64px);
+    }
+ 
+    .about-flow p.about-contact-wrap {
+      /* mesma largura em px dos outros parágrafos (26 x o corpo do texto), para alinhar à esquerda */
+      max-width: calc(26 * var(--flow-fs));
+      margin-top: clamp(48px, 6vw, 88px);
+      font-size: clamp(22px, 2.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+ 
+    .about-flow .about-contact-link {
+      font-size: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+ 
+    .about-flow .work-grid {
+      margin: clamp(80px, 10vw, 160px) 0;
+    }
+ 
+    .about-flow .work-grid:empty {
+      display: none;
+      margin: 0;
+    }
+ 
+    .work-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+ 
+    @media (max-width: 800px) {
+      .work-grid--three { grid-template-columns: 1fr; }
+    }
+ 
+    /* ---------- PÁGINA DO PROJETO ---------- */
+    #view-project {
+      width: 100%;
+      margin: calc(var(--header-h) * -1) 0 0;
+      padding: 0;
+    }
+ 
+    .project-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #111111;
+    }
+ 
+    .project-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+ 
+    .project-wrap {
+      --pgap: clamp(16px, 2vw, 32px);
+      width: 100%;
+      max-width: 2200px;
+      margin: 0 auto;
+      padding: 0 clamp(64px, 4.6vw, 96px);
+    }
+ 
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+      column-gap: clamp(32px, 5vw, 110px);
+      align-items: start;
+    }
+ 
+    .project-info {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: var(--project-top) 0 48px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .project-info::-webkit-scrollbar { display: none; }
+ 
+    .project-title {
+      font-size: clamp(38px, 4.6vw, 80px);
+      font-weight: 700;
+      letter-spacing: var(--track-display);
+      line-height: 1.05;
+      margin: -0.161em 0 0.4em;
+      max-width: 12em;
+    }
+ 
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+      margin-bottom: 24px;
+      font-size: clamp(11px, 0.85vw, 13px);
+      font-weight: 500;
+      color: #6B6B67;
+    }
+    .project-desc { max-width: 28em; }
+    .project-desc p {
+      font-size: clamp(14px, 1.05vw, 17px);
+      font-weight: 500;
+      margin-bottom: 0.9em;
+    }
+ 
+    .project-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pgap);
+      padding: var(--project-top) 0 var(--pgap);
+    }
+ 
+    .project-media {
+      position: relative;
+      aspect-ratio: var(--card-ratio);
+      overflow: hidden;
+      background: rgba(24, 24, 24, 0.06);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+ 
+    /* vídeos e gifs aparecem inteiros, na proporção original */
+    .project-media.is-motion,
+    .project-media.is-free { aspect-ratio: auto !important; }
+    .project-media.is-free img,
+    .project-media.is-free video,
+    .project-media.is-motion img,
+    .project-media.is-motion video { height: auto; }
+ 
+    .project-media video,
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+ 
+    .project-rest[hidden] { display: none; }
+ 
+    .project-rest {
+      display: flex;
+      flex-direction: column;
+      gap: var(--pgap);
+    }
+ 
+    .project-media.pr-wide   { aspect-ratio: 16 / 9; }
+    .project-media.pr-square { aspect-ratio: 1 / 1; width: clamp(300px, 62%, 1100px); align-self: center; }
+    .project-media.pr-tall   { aspect-ratio: 3 / 4; }
+ 
+    .pr-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--pgap);
+    }
+ 
+    .project-cta {
+      display: flex;
+      justify-content: center;
+      padding: clamp(96px, 12vw, 180px) 0 clamp(72px, 9vw, 130px);
+    }
+ 
+    .cta-btn {
+      display: inline-block;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--ink-black);
+      font-size: clamp(14px, 1.15vw, 18px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .cta-btn:hover,
+    .cta-btn:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .project-arrow {
+      position: fixed;
+      top: 50%;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 72px;
+      color: var(--ink-black);
+      transform: translateY(-50%);
+      transition: opacity 0.22s ease;
+    }
+    body.on-project .project-arrow { display: flex; }
+    .project-arrow[hidden] { display: none !important; }
+    .project-arrow.prev { left: clamp(10px, 1.4vw, 24px); }
+    .project-arrow.next { right: clamp(10px, 1.4vw, 24px); }
+    .project-arrow:hover,
+    .project-arrow:focus-visible { opacity: 0.5; }
+ 
+    .plus-circle-icon {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+ 
+    @media (max-width: 900px) {
+      .project-layout { grid-template-columns: 1fr; }
+      .project-wrap { padding: 0 52px; }
+      .project-info { position: static; height: auto; overflow: visible; padding: 40px 0 32px; }
+      .project-gallery { padding: 0 0 var(--pgap); }
+      .project-media.pr-square { width: 100%; }
+      .project-arrow { width: 40px; }
+      .plus-circle-icon { width: 32px; height: 32px; }
+    }
+ 
+    /* ---------- PÁGINA PLAYGROUND (DINÂMICA: assets/playground1.jpg, playground2.jpg...) ---------- */
+    #view-playground {
+      padding: clamp(56px, 7vw, 110px) clamp(12px, 1.6vw, 28px) clamp(120px, 15vw, 200px);
+    }
+ 
+    .playground-header {
+      margin-bottom: clamp(40px, 5vw, 80px);
+      text-align: center;
+    }
+ 
+    .playground-title {
+      font-size: clamp(28px, 5.95vw, 109px);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+    }
+ 
+    /* grade do Playground (linhas invisíveis): 3 por linha; cada imagem fica
+       centralizada e contida na sua célula, qualquer que seja a proporção dela */
+    .scatter-frame {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .scatter-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 0;
+    }
+
+    @media (min-width: 560px)  { .scatter-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .scatter-item {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 1 / 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .scatter-box {
+      position: absolute;
+      inset: 7%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scatter-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+ 
+    /* ---------- PÁGINA CONTACT (FORMULÁRIO NA MESMA ESTÉTICA) ---------- */
+    #view-contact {
+      padding: clamp(56px, 8vw, 120px) var(--gutter) clamp(110px, 14vw, 180px);
+    }
+ 
+    .contact-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(16px, 2.5vw, 48px);
+      row-gap: 44px;
+    }
+ 
+    .contact-intro {
+      grid-column: 1 / span 5;
+    }
+ 
+    .contact-title {
+      font-size: clamp(38px, 5.2vw, 86px);
+      font-weight: 700;
+      letter-spacing: var(--track-display);
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+ 
+    .availability-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(24, 24, 24, 0.3);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+ 
+    .contact-copy {
+      font-size: clamp(15px, 1.15vw, 18px);
+      line-height: 1.5;
+      max-width: 28em;
+    }
+ 
+    .contact-form {
+      grid-column: 6 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+ 
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+ 
+    .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+ 
+    .field-group input,
+    .field-group textarea {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(24, 24, 24, 0.28);
+      padding: 12px 0;
+      font-size: clamp(16px, 1.3vw, 20px);
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+ 
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-bottom-color: var(--ink-black);
+    }
+ 
+    .field-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+ 
+    .contact-submit-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+ 
+    .contact-submit-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--ink-black);
+      font-size: clamp(14px, 1.15vw, 18px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .contact-submit-btn:hover,
+    .contact-submit-btn:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .contact-status {
+      font-size: 14px;
+      color: rgba(24, 24, 24, 0.78);
+    }
+ 
+    .contact-figure {
+      margin-top: clamp(32px, 4vw, 56px);
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+      background: rgba(24, 24, 24, 0.06);
+    }
+
+    .contact-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    @media (max-width: 850px) {
+      .contact-intro,
+      .contact-form { grid-column: 1 / -1; }
+
+      /* mobile: retângulo baixo, dentro das margens, para os campos aparecerem logo */
+      .contact-figure {
+        aspect-ratio: 2 / 1;
+        margin-top: 24px;
+      }
+    }
+ 
+    /* ---------- RODAPÉ CURTO TRANSPARENTE + TINTA DO RODAPÉ ---------- */
+    .site-footer {
+      width: 100%;
+      background: transparent;
+      color: var(--ink-black);
+      border-top: 1px solid rgba(24, 24, 24, 0.12);
+    }
+ 
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 32px;
+      flex-wrap: wrap;
+      padding: 16px var(--gutter) clamp(24px, 3vw, 44px);
+      font-size: clamp(12px, 0.95vw, 14px);
+      line-height: 1.3;
+    }
+ 
+    .footer-credit {
+      font-weight: 400;
+    }
+ 
+    .footer-credit strong {
+      font-weight: 700;
+    }
+ 
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 36px);
+      flex-wrap: wrap;
+    }
+ 
+    .footer-link {
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.22s ease;
+    }
+ 
+    .footer-link:hover,
+    .footer-link:focus-visible {
+      opacity: 0.5;
+    }
+ 
+    .footer-paint-wrap {
+      width: 100%;
+      line-height: 0;
+    }
+ 
+    .footer-paint-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* hero sem textos: mantém a barra de tintas no centro */
+    .hero-paint-link { grid-row: 2; }
+    .hero-bottom { grid-row: 3; }
+  
+    /* quebra de linha equilibrada, sem palavra sozinha no fim */
+    .project-desc p { text-wrap: pretty; hyphens: manual; }
+    /* ---------- BARRA DE TINTAS ELÁSTICA ---------- */
+    .paintbar { grid-row: 2; position: relative; width: clamp(280px, 46vw, 660px); }
+    .paintbar .hero-paint-img { width: 100%; }
+    .paintbar-track { display: flex; justify-content: center; width: 100%; container-type: inline-size; }
+    .paint-cap, .paint-mid { display: block; height: 100%; margin-right: -0.5px; background-repeat: no-repeat; }
+    .paint-cap { flex: none; }
+    .paint-mid { flex: 1; min-width: 0; }
+    .paint-seg {
+      display: flex;
+      flex: none;
+      height: 100%;
+      margin-right: -0.5px;
+      padding: 0;
+      border: 0;
+      background-color: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+    }
+    .paint-seg:active { transform: scaleY(0.95); }
+    .paint-seg:focus-visible { outline: 2px solid var(--ink-black); outline-offset: 4px; }
+
+    .paint-caption {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: clamp(360px, 42vw, 800px);
+      padding-top: clamp(28px, 3.5vw, 60px);
+      color: #fff;
+      text-align: center;
+      visibility: hidden;
+    }
+    .paintbar.is-open .paint-caption { visibility: visible; animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .paint-label {
+      font-size: clamp(11px, 0.82vw, 15px);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: clamp(16px, 1.8vw, 32px);
+    }
+    .paint-text {
+      font-size: clamp(14px, 1.13vw, 21px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+    .paint-text a { color: inherit; text-decoration: none; transition: opacity 0.22s ease; }
+    .paint-text a:hover { opacity: 0.7; }
+    .paint-label a { display: inline-block; padding: 8px 0; margin: -8px 0; transition: opacity 0.22s ease; }
+    .paint-label a:hover { opacity: 0.7; }
+
+    @media (max-width: 800px) {
+      .paintbar { width: min(calc(100vw - (2 * var(--gutter)) - 32px), 420px); }
+      .paint-caption { width: 100%; padding: 32px 0 0; text-align: left; }
+      .paintbar.is-above .paint-caption { top: auto; bottom: 100%; padding: 0 0 32px; }
+      .paint-label { font-size: 13px; margin-bottom: 14px; }
+      .paint-text { font-size: clamp(18px, 5.1vw, 22px); line-height: 1.2; }
+      .hero .hero-bottom { bottom: max(6px, env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .paint-seg { transition: none; }
+      .paintbar.is-open .paint-caption { animation: none; }
+    }
+    /* seta que convida a rolar: visível em todas as telas */
+    .hero-scroll-arrow { color: var(--ink-black); }
+    .hero .hero-bottom { position: absolute; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom)); padding: 0; }
+    @media (max-width: 800px) { .hero .hero-bottom { bottom: max(6px, env(safe-area-inset-bottom)); } }
+    /* desktop: tamanho do texto da barra (mude --paint-fs para aumentar ou diminuir) */
+    @media (min-width: 801px) {
+      .paint-caption {
+        --paint-fs: clamp(17px, 1.62vw, 31.6px);
+        width: min(calc(var(--paint-fs) * 37.2), calc(100vw - 48px));
+      }
+      .paint-caption .paint-label { font-size: clamp(10px, 0.763vw, 14px); margin-bottom: clamp(20px, 2.2vw, 40px); }
+      .paint-caption .paint-text { font-size: var(--paint-fs); }
+    }
+    /* desktop: vermelho, verde e branco acima da barra; azul, laranja e preto abaixo */
+    @media (min-width: 801px) {
+      .paintbar.is-above .paint-caption { top: auto; bottom: 100%; padding: 0 0 clamp(28px, 3.5vw, 60px); }
+    }
+  </style>
+</head>
+<body>
+ 
+  <div id="page-curtain" aria-hidden="true"></div>
+ 
+  <!-- BOTÃO HAMBÚRGUER TRADICIONAL + BACKDROP + MENU LATERAL (MOBILE) -->
+  <button
+    id="mobile-menu-toggle"
+    type="button"
+    class="mobile-burger"
+    aria-label="Abrir menu de navegação"
+    aria-controls="mobile-drawer"
+    aria-expanded="false"
+  >
+    <span class="mobile-burger-line mobile-burger-line--top" aria-hidden="true"></span>
+    <span class="mobile-burger-line mobile-burger-line--mid" aria-hidden="true"></span>
+    <span class="mobile-burger-line mobile-burger-line--bot" aria-hidden="true"></span>
+  </button>
+ 
+  <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+ 
+  <aside
+    id="mobile-drawer"
+    class="mobile-drawer"
+    aria-label="Menu mobile"
+    aria-hidden="true"
+  >
+    <nav class="mobile-drawer-nav">
+      <button type="button" class="mobile-drawer-link" data-nav="home">Home</button>
+      <button type="button" class="mobile-drawer-link" data-nav="work">Work</button>
+      <button type="button" class="mobile-drawer-link" data-nav="about">About</button>
+      <button type="button" class="mobile-drawer-link" data-nav="playground">Playground</button>
+      <button type="button" class="mobile-drawer-link" data-nav="contact">Contact</button>
+      <a class="mobile-drawer-link" href="https://www.instagram.com/nascimento__moises/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </aside>
+ 
+  <header id="site-header">
+    <div class="header-backdrop" aria-hidden="true"></div>
+ 
+    <div id="brand-nav-zone" class="brand-nav-zone">
+      <button id="header-btn" type="button" class="logo-btn" onclick="navigateTo('home')" title="Menu e início">
+        <img id="header-logo-img" src="assets/logo-moises.png" alt="Moisés Nascimento" class="logo-img">
+      </button>
+ 
+      <nav id="glass-menu" class="glass-menu" aria-label="Navegação principal">
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('home')">Home</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('work')">Work</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('about')">About</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('playground')">Playground</button>
+        <button type="button" class="glass-menu-btn" onclick="navigateTo('contact')">Contact</button>
+      </nav>
+    </div>
+  </header>
+ 
+  <main>
+    <!-- HOME: hero + Selected Works + fecho (About, Work With Me, What I Do, Follow Me) -->
+    <section id="view-home" class="view active">
+ 
+      <div id="hero-section" class="hero">
+ 
+        <div class="paintbar" id="paintbar">
+          <div class="paintbar-track">
+            <img src="assets/tinta-isolada.png" alt="Barra de tintas" class="hero-paint-img">
+          </div>
+          <div class="paint-caption" aria-live="polite">
+            <h2 class="paint-label"></h2>
+            <p class="paint-text"></p>
+          </div>
+        </div>
+ 
+        <div class="hero-bottom">
+          <a href="#selected-works" class="hero-scroll-arrow" aria-label="Rolar para Selected Works">
+            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">
+              <path d="M2 2L10 10L18 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+ 
+      <section id="selected-works">
+        <h2 class="work-title anim-obj" data-text="home.worksTitle">Selected Works</h2>
+        <div id="work-rows" class="work-grid"></div>
+        <div class="work-more anim-obj">
+          <a class="cta-btn" href="#work" onclick="event.preventDefault(); navigateTo('work');" data-text="home.worksButton">See All Projects</a>
+        </div>
+      </section>
+ 
+      <section id="closing-section" class="closing">
+        <div class="closing-row about-row anim-obj" style="--stagger: 0ms;">
+          <h3 class="label" data-text="home.aboutLabel">About</h3>
+          <div class="closing-content">
+            <p class="about-statement" data-text="home.aboutStatement">
+              I’m Moisés, a graphic designer and art director from Brazil, crafting emotional, editorial visual worlds for music, fashion and publishing.
+            </p>
+            <a class="about-cta subtle-link" href="#about" data-text="home.aboutLink">Know more about me </a>
+          </div>
+        </div>
+ 
+        <div class="closing-row anim-obj" style="--stagger: 90ms;">
+          <h3 class="label" data-text="home.workWithMeLabel">Work With Me</h3>
+          <div class="closing-content">
+            <p><a class="subtle-link email-link" href="mailto:hello@moisesnascimento.com">hello@moisesnascimento.com</a></p>
+          </div>
+        </div>
+ 
+        <div id="what-i-do" class="closing-row anim-obj" style="--stagger: 180ms;">
+          <h3 class="label" data-text="home.whatIDoLabel">What I Do</h3>
+          <div class="closing-content closing-light">
+            <p id="what-i-do-text">Visual Identity, Cover Artwork, Single and EP Covers, Album and Era Campaigns, Vinyl and CD Packaging, Merchandise, Custom Paintings, Editorial Design, Logos, Tour Posters, Flyers, Motion Design, Custom Type, Websites and more.</p>
+          </div>
+        </div>
+ 
+        <div class="closing-row anim-obj" style="--stagger: 270ms;">
+          <h3 class="label" data-text="home.followLabel">Follow Me</h3>
+          <div class="closing-content">
+            <ul>
+              <li><a class="subtle-link" href="https://www.instagram.com/nascimento__moises/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a class="subtle-link" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+ 
+    </section>
+ 
+    <!-- WORK: PÁGINA SEPARADA (REPLICAÇÃO DA SEÇÃO SELECTED WORKS) -->
+    <section id="view-work" class="view">
+      <h1 class="work-title anim-obj" data-text="work.title">Selected Works</h1>
+      <div id="work-page-rows" class="work-grid"></div>
+    </section>
+ 
+    <!-- ABOUT: PÁGINA SEPARADA -->
+    <section id="view-about" class="view">
+ 
+      <div class="about-hero anim-obj">
+        <h1 class="about-hero-text" data-text="about.text1">
+          Art Direction and Graphic Design, combined with fine art to create a style of my own.
+        </h1>
+      </div>
+ 
+      <figure id="about-photobooth" class="photobooth anim-obj" hidden>
+        <img id="about-photobooth-img" src="" alt="Retrato de Moisés Nascimento" decoding="async">
+      </figure>
+ 
+      <div class="about-flow">
+        <p class="anim-obj" data-text="about.text2">
+          I’m Moisés Nascimento, a Brazilian creative working in Art Direction and Graphic Design. I combine this visual work with fine art, which I’ve also explored over the years as a traditional artist.
+        </p>
+        <p class="anim-obj" data-text="about.text3">
+          The fashion industry was my school. I spent nearly 10 years at a famous Brazilian fashion brand that blended minimalism with a contemporary style. That experience shaped my vision and still influences the way I craft my work.
+        </p>
+ 
+        <div id="about-past-rows" class="work-grid work-grid--three"></div>
+ 
+        <p class="anim-obj" data-text="about.text4">
+          Today, I work independently with brands, artists, labels, publishers and cultural projects, creating distinctive artwork and sharing a vision and style I developed by embracing both of my worlds: graphic design and traditional art.
+        </p>
+ 
+        <p class="anim-obj about-contact-wrap">
+          <a class="subtle-link about-contact-link" href="#contact" data-text="about.button">Work With Me</a>
+        </p>
+      </div>
+ 
+    </section>
+ 
+    <!-- PROJETO (preenchido pelo JavaScript) -->
+    <section id="view-project" class="view"></section>
+ 
+    <!-- PLAYGROUND: GALERIA EDITORIAL DINÂMICA (playground1.jpg, playground2.jpg...) -->
+    <section id="view-playground" class="view">
+      <div class="playground-header">
+        <h1 class="playground-title" data-text="playground.title">Playground</h1>
+      </div>
+      <div class="scatter-frame"><div id="scatter-gallery" class="scatter-gallery"></div></div>
+    </section>
+ 
+    <!-- CONTACT: FORMULÁRIO -->
+    <section id="view-contact" class="view">
+      <div class="contact-wrap anim-obj">
+        <div class="contact-intro">
+          <h1 class="contact-title" data-text="contact.title">Contact</h1>
+          <span class="availability-badge" data-text="contact.badge">Available Now</span>
+          <p class="contact-copy" data-text="contact.text">
+            Hire me for your next project. Send an inquiry and let’s talk about how we can make it happen.
+          </p>
+          <figure class="contact-figure">
+            <img src="assets/contact.jpg" alt="" loading="lazy" decoding="async" draggable="false"
+                 onerror="this.closest('.contact-figure')?.remove()">
+          </figure>
+        </div>
+ 
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="field-group">
+            <label for="contact-name" data-text="contact.nameLabel">Name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your name" data-placeholder="contact.namePlaceholder" required>
+          </div>
+ 
+          <div class="field-group">
+            <label for="contact-email" data-text="contact.emailLabel">Email</label>
+            <input id="contact-email" name="email" type="email" placeholder="you@example.com" data-placeholder="contact.emailPlaceholder" required>
+          </div>
+ 
+          <div class="field-group">
+            <label for="contact-message" data-text="contact.messageLabel">Message (Optional)</label>
+            <textarea id="contact-message" name="message" placeholder="Tell me briefly about the project, timeline or idea..." data-placeholder="contact.messagePlaceholder"></textarea>
+          </div>
+ 
+          <div class="contact-submit-row">
+            <button type="submit" class="contact-submit-btn" data-text="contact.button">Send Inquiry</button>
+            <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+ 
+  <!-- RODAPÉ EM TODAS AS PÁGINAS -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-bar">
+      <p class="footer-credit">
+        <strong>©Moisés Nascimento</strong> | Art Director, Graphic Designer and Artist
+      </p>
+      <div class="footer-links">
+        <a
+          class="footer-link"
+          href="https://www.instagram.com/nascimento__moises/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Instagram</a>
+        <a
+          class="footer-link"
+          href="#contact"
+          onclick="event.preventDefault(); navigateTo('contact');"
+        >hello@moisesnascimento.com</a>
+      </div>
+    </div>
+    <div class="footer-paint-wrap" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 800px)" srcset="assets/tinta-rodape-mobile.png">
+        <img src="assets/tinta-rodape.png" alt="" class="footer-paint-img">
+      </picture>
+    </div>
+  </footer>
+ 
+  <a id="arrow-prev" class="project-arrow prev" href="#work" aria-label="Previous project">
+    <svg class="plus-circle-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.8" />
+      <path d="M18 11.5V24.5M11.5 18H24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </a>
+  <a id="arrow-next" class="project-arrow next" href="#work" aria-label="Next project">
+    <svg class="plus-circle-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.8" />
+      <path d="M18 11.5V24.5M11.5 18H24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  </a>
+ 
+  <script src="conteudo.js"></script>
+  <script src="textos-site.js"></script>
+  <script src="textos-barra.js"></script>
+  <script>
+    const HOVER_SWATCH_COLORS = [
+      '#c70000',
+      '#002165',
+      '#005612',
+      '#ff7a00'
+    ];
+ 
+    function pickRandomSwatchColor(el) {
+      const prev = el.dataset.lastSwatch;
+      const pool = HOVER_SWATCH_COLORS.filter(c => c !== prev);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      el.dataset.lastSwatch = chosen;
+      el.style.setProperty('--swatch-tint', chosen);
+    }
+ 
+    function bindRandomHoverSwatches(root = document) {
+      const targets = root.querySelectorAll('.work-img');
+      targets.forEach(el => {
+        if (el.dataset.swatchBound) return;
+        el.dataset.swatchBound = '1';
+        el.addEventListener('pointerenter', () => pickRandomSwatchColor(el));
+        el.addEventListener('focusin', () => pickRandomSwatchColor(el));
+      });
+    }
+ 
+    /* ---------- PROJETOS (SISTEMA AUTOMÁTICO) ---------- */
+    const PROJECT_IMG_DIR    = 'assets'; /* tudo solto em assets/: projeto1-vitrine.mp4/.jpg, projeto1-imagem1.jpg... */
+    const MEDIA_EXTS         = ['mp4', 'gif', 'jpg', 'jpeg', 'png', 'webp']; /* ordem de prioridade se houver o mesmo número */
+    const MEDIA_BATCH        = 10; /* procura de 10 em 10 e para no primeiro bloco vazio */
+    const HOME_LIMIT         = 6;
+    const NEWEST_FIRST       = false;
+    const PROBE_BATCH        = 12;
+    const PROBE_MAX          = 300;
+ 
+    /* se o conteudo.js não carregar, o site segue com os textos do próprio HTML */
+    const TEXTOS = typeof SITE_CONTENT !== 'undefined' ? SITE_CONTENT : {};
+    if (!TEXTOS.projects) console.warn('conteudo.js não carregou: confira se está na mesma pasta do index.html');
+
+    const LINHA = '“A short line about the project goes here.”';
+    const TEXTO = 'Use this space to talk about the project: the brief, the concept, the references and the process behind the final result.\n\nA second paragraph can cover materials, tools and the outcome.';
+ 
+    const PROJECT_INFO = {
+      1: {
+        title: 'Concept Redesign for Adrianne Lenker’s album and vinyl package',
+        category: 'Album Cover, Packaging', year: '2026',
+        line: 'Concept Redesign for album cover, vinyl package and merch design.',
+        description: 'Concept Redesign for Adrianne Lenker’s album Songs and Instrumentals, and vinyl package, including the cover done as a mixed media art/design of her portrait made with acrylics on paper and digital work, and a merch design concept.'
+      },
+      2: {
+        title: 'Merch design for Caroline Alves', category: 'Merch Design', year: '2026',
+        line: 'Merch design for Caroline Alves’ new EP ‘The Queen of Nothing’.',
+        description: 'Had the opportunity to work on a merch design piece for Caroline Alves, the Brazilian pop star, for the release of her new EP called The Queen of Nothing.'
+      }
+    };
+ 
+    const projectBase = n => `${PROJECT_IMG_DIR}/projeto${n}`;
+ 
+    const projeto = (n, info = {}, coverMedia = null, hoverMedia = null) => {
+      const base = projectBase(n);
+      const cover = coverMedia || { type: 'image', src: `${base}-vitrine.jpg` };
+      return {
+        n,
+        id: `projeto-${String(n).padStart(2, '0')}`,
+        title:       info.title       || `Project Title ${String(n).padStart(2, '0')}`,
+        category:    info.category    || 'Graphic Design',
+        year:        info.year        || String(new Date().getFullYear()),
+        line:        info.line        || LINHA,
+        description: info.description || TEXTO,
+        cover:       cover.type === 'image' ? cover.src : null,
+        coverMedia:  cover,
+        hover:       hoverMedia ? hoverMedia.src : null,
+        hoverMedia:  hoverMedia,
+        hero:        `${base}-full.jpg`,
+        heroMobile:  `${base}-full-mobile.jpg`,
+        firstImage:  `${base}-imagem1.jpg`
+      };
+    };
+ 
+    const imageExists = src => new Promise(resolve => {
+      const img = new Image();
+      img.onload  = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src;
+    });
+
+    const videoExists = src => new Promise(resolve => {
+      const video = document.createElement('video');
+      const done = ok => {
+        video.onloadeddata = null;
+        video.onerror = null;
+        video.removeAttribute('src');
+        video.load();
+        resolve(ok);
+      };
+      video.preload = 'metadata';
+      video.muted = true;
+      video.onloadeddata = () => done(true);
+      video.onerror = () => done(false);
+      video.src = src;
+    });
+
+    async function probeCoverMedia(prefix) {
+      for (const ext of ['mp4', 'webm']) {
+        const src = `${prefix}.${ext}`;
+        if (await videoExists(src)) return { type: 'video', src };
+      }
+      for (const ext of ['jpg', 'webp', 'png', 'jpeg']) {
+        const src = `${prefix}.${ext}`;
+        if (await imageExists(src)) return { type: 'image', src };
+      }
+      return null;
+    }
+
+    function renderVitrineMedia(media, cls = '', alt = '') {
+      if (!media) return '';
+      if (media.type === 'video') {
+        const clsAttr = cls ? ` class="${cls}"` : '';
+        return `<video${clsAttr} src="${media.src}" autoplay loop muted playsinline preload="metadata"></video>`;
+      }
+      const clsAttr = cls ? ` class="${cls}"` : '';
+      const errAttr = cls ? '' : ' onerror="this.style.opacity=0"';
+      return `<img${clsAttr} src="${media.src}" alt="${alt}" loading="lazy" decoding="async"${errAttr}>`;
+    }
+ 
+    async function loadProjectInfo(n) {
+      try {
+        const res = await fetch(`${projectBase(n)}-info.json`, { cache: 'no-cache' });
+        if (!res.ok) return {};
+        return await res.json();
+      } catch (e) {
+        return {};
+      }
+    }
+ 
+    /* textos do conteudo.js têm prioridade; blocos ainda com texto de exemplo não sobrescrevem nada */
+    function textosDoProjeto(n, json) {
+      const base = { ...(PROJECT_INFO[n] || {}), ...json };
+      const c = TEXTOS.projects?.[n - 1];
+      if (!c || c.line === PLACEHOLDER_LINE) return { ...(c || {}), ...base, description: base.description || (c && c.description.join('\n\n')) };
+      return { ...base, ...c, description: c.description.join('\n\n') };
+    }
+
+    async function discoverProjects() {
+      const found = [];
+      for (let start = 1; start <= PROBE_MAX; start += PROBE_BATCH) {
+        const nums = Array.from({ length: PROBE_BATCH }, (_, i) => start + i);
+        const hits = await Promise.all(nums.map(n => probeCoverMedia(`${projectBase(n)}-vitrine`)));
+        const batch = nums.map((n, i) => hits[i] ? { n, coverMedia: hits[i] } : null).filter(Boolean);
+        if (!batch.length) break;
+        found.push(...batch);
+      }
+ 
+      const extras = await Promise.all(found.map(async ({ n }) => ({
+        info:       await loadProjectInfo(n),
+        hoverMedia: await probeCoverMedia(`${projectBase(n)}-vitrine-hover`)
+      })));
+ 
+      const list = found.map(({ n, coverMedia }, i) =>
+        projeto(n, textosDoProjeto(n, extras[i].info), coverMedia, extras[i].hoverMedia));
+ 
+      list.sort((a, b) => NEWEST_FIRST ? b.n - a.n : a.n - b.n);
+      list.forEach(p => {
+        ['title', 'line', 'description'].forEach(k => { p[k] = String(p[k]).replace(/Carolina Alves/g, 'Caroline Alves'); });
+      });
+      return list;
+    }
+ 
+    let projects = [];
+ 
+    /* ---------- ABOUT (SISTEMA AUTOMÁTICO: assets/about1.jpg, about2.jpg...) ---------- */
+    const ABOUT_DIR = 'assets';
+    const ABOUT_HERO_FILE = `${ABOUT_DIR}/about1.jpg`;
+    const ABOUT_GALLERY_FILES = [
+      { src: `${ABOUT_DIR}/about2.jpg`,  alt: 'About 2' },
+      { src: `${ABOUT_DIR}/about3.jpg`,  alt: 'About 3' },
+      { src: `${ABOUT_DIR}/about4.jpeg`, alt: 'About 4' }
+    ];
+    let aboutLoaded = false;
+ 
+    async function renderAboutAssets() {
+      const booth = document.getElementById('about-photobooth');
+      const boothImg = document.getElementById('about-photobooth-img');
+      const grid = document.getElementById('about-past-rows');
+ 
+      if (aboutLoaded) {
+        observeAnimatedObjects();
+        return;
+      }
+      aboutLoaded = true;
+ 
+      const [hasHero, ...galleryHits] = await Promise.all([
+        imageExists(ABOUT_HERO_FILE),
+        ...ABOUT_GALLERY_FILES.map(item => imageExists(item.src))
+      ]);
+ 
+      if (booth && boothImg) {
+        if (hasHero) {
+          boothImg.src = ABOUT_HERO_FILE;
+          booth.hidden = false;
+        } else {
+          booth.hidden = true;
+          boothImg.removeAttribute('src');
+        }
+      }
+ 
+      if (grid) {
+        const available = ABOUT_GALLERY_FILES.filter((_, i) => galleryHits[i]);
+        grid.innerHTML = available.map((p, idx) => `
+          <figure class="work-item anim-obj" style="--stagger: ${idx * 90}ms;">
+            <div class="work-img">
+              <img src="${p.src}" alt="${p.alt}" loading="lazy" decoding="async" onerror="this.closest('.work-item')?.remove()">
+            </div>
+          </figure>`).join('');
+      }
+ 
+      observeAnimatedObjects();
+    }
+ 
+    /* ---------- PLAYGROUND (SISTEMA AUTOMÁTICO: playground1.jpg, playground2.jpg...) ---------- */
+    const PLAYGROUND_DIR    = 'assets';
+    const PLAYGROUND_BATCH  = 12;
+    const PLAYGROUND_MAX    = 300;
+    let playgroundItems = [];
+    let playgroundLoaded = false;
+ 
+    /* carrega a imagem e devolve o tamanho real dela (ou null se não existir) */
+    const probeImage = src => new Promise(resolve => {
+      const img = new Image();
+      img.onload  = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+
+    async function discoverPlayground() {
+      if (playgroundLoaded) return playgroundItems;
+      const found = [];
+      for (let start = 1; start <= PLAYGROUND_MAX; start += PLAYGROUND_BATCH) {
+        const nums = Array.from({ length: PLAYGROUND_BATCH }, (_, i) => start + i);
+        const hits = await Promise.all(nums.map(n => probeImage(`${PLAYGROUND_DIR}/playground${n}.jpg`)));
+        const batch = nums.map((n, i) => hits[i] ? { n, ...hits[i] } : null).filter(Boolean);
+        if (!batch.length) break;
+        found.push(...batch);
+      }
+      playgroundItems = found.map(({ n, w, h }) => ({
+        src: `${PLAYGROUND_DIR}/playground${n}.jpg`,
+        w, h
+      }));
+      playgroundLoaded = true;
+      return playgroundItems;
+    }
+ 
+    const views = {
+      home:       document.getElementById('view-home'),
+      work:       document.getElementById('view-work'),
+      about:      document.getElementById('view-about'),
+      project:    document.getElementById('view-project'),
+      playground: document.getElementById('view-playground'),
+      contact:    document.getElementById('view-contact')
+    };
+ 
+    const PAGE_VIEWS = ['work', 'about', 'playground', 'contact'];
+ 
+    const arrowPrev   = document.getElementById('arrow-prev');
+    const arrowNext   = document.getElementById('arrow-next');
+    const heroSection = document.getElementById('hero-section');
+    const curtain     = document.getElementById('page-curtain');
+    const siteHeader  = document.getElementById('site-header');
+    const navZone     = document.getElementById('brand-nav-zone');
+ 
+    let current = 'home';
+    let activeProjectId = null;
+    let lastHomeY = null;
+    let isTransitioning = false;
+    let projectNavDirection = null;
+    let transitionTimers = [];
+ 
+    function clearTransitionTimers() {
+      transitionTimers.forEach(id => clearTimeout(id));
+      transitionTimers = [];
+    }
+ 
+    /* pré-carrega as imagens de transição */
+    const preloadCurtainDesktop = new Image();
+    preloadCurtainDesktop.src = 'assets/imagem-trasicao.jpg';
+    const preloadCurtainMobile = new Image();
+    preloadCurtainMobile.src = 'assets/imagem-transicao-mobile.jpg';
+    const preloadCurtainProjectNav = new Image();
+    preloadCurtainProjectNav.src = 'assets/transicao-navegacao-projetos.jpg';
+    const preloadCurtainProjectNavMobile = new Image();
+    preloadCurtainProjectNavMobile.src = 'assets/transicao-navegacao-projetos-mobile.jpg';
+ 
+    /* ---------- LOGO ESCURO NA HERO CLARA + BRANCO NO HERO DO PROJETO 02 ---------- */
+    function updateHomeHeroLogo() {
+      const onHero = current === 'home' && heroSection && heroSection.getBoundingClientRect().bottom > 80;
+      document.body.classList.toggle('hero-light-mode', Boolean(onHero));
+    }
+ 
+    function updateProject2HeroLogo() {
+      updateHomeHeroLogo();
+      if (current !== 'project' || activeProjectId !== 'projeto-02') {
+        document.body.classList.remove('project-02-hero-white');
+        return;
+      }
+      const heroEl = views.project.querySelector('.project-hero');
+      if (!heroEl) {
+        document.body.classList.remove('project-02-hero-white');
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      const inHero = rect.top <= 0 && rect.bottom > 0;
+      document.body.classList.toggle('project-02-hero-white', inHero);
+    }
+ 
+    window.addEventListener('scroll', updateProject2HeroLogo, { passive: true });
+ 
+    /* ---------- ROLAGEM SUAVE (seta da hero e "What I do") ---------- */
+    /* velocidade: aumente os números para rolar mais devagar (em milissegundos) */
+    const SCROLL_MIN_MS = 1000;
+    const SCROLL_MAX_MS = 1900;
+    let stopSmoothScroll = () => {};
+
+    function smoothScrollTo(el, offset = 0) {
+      stopSmoothScroll();
+      /* o destino é recalculado a cada quadro: imagens carregando no caminho não desviam a rolagem */
+      const target = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.scrollY - offset));
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        instantScrollTo(target());
+        return;
+      }
+      const start = window.scrollY;
+      const duration = Math.min(SCROLL_MAX_MS, SCROLL_MIN_MS + Math.abs(target() - start) * 0.25);
+      /* começa devagar, acelera e pousa devagar */
+      const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      /* se a pessoa mexer na página, a animação para na hora */
+      const events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
+      let frame, t0;
+      const stop = () => {
+        cancelAnimationFrame(frame);
+        events.forEach(ev => window.removeEventListener(ev, stop));
+      };
+      const step = now => {
+        if (t0 === undefined) t0 = now;
+        const p = Math.min(1, (now - t0) / duration);
+        instantScrollTo(start + (target() - start) * ease(p));
+        if (p < 1) frame = requestAnimationFrame(step);
+        else stop();
+      };
+      stopSmoothScroll = stop;
+      events.forEach(ev => window.addEventListener(ev, stop, { passive: true }));
+      frame = requestAnimationFrame(step);
+    }
+
+    function goToWhatIDo() {
+      const row = document.getElementById('what-i-do');
+      if (row) smoothScrollTo(row, siteHeader.offsetHeight + 24);
+    }
+
+    const heroScrollArrow = document.querySelector('.hero-scroll-arrow');
+    if (heroScrollArrow) {
+      heroScrollArrow.addEventListener('click', e => {
+        e.preventDefault();
+        const workEl = document.getElementById('selected-works');
+        if (workEl) smoothScrollTo(workEl);
+      });
+    }
+
+ 
+    /* ---------- BARRA DE TINTAS ELÁSTICA ---------- */
+    /* da esquerda para a direita, uma entrada por cor. "go" = página aberta no clique */
+    const PAINT_AREAS = [ /* vermelho, azul, verde, laranja, branco, preto */
+      { label: "Who I am", go: "about", html: "I’m <a href=\"#about\">Moisés Nascimento</a>. I’m a Brazilian creative working in <a href=\"#work\">Art Direction</a> and <a href=\"#work\">Graphic Design</a> for the music, fashion and publishing industries, brands, cultural projects, artists and businesses across the art world." },
+      { label: "What I do", go: "what-i-do", html: "Visual Identity, Cover Artwork, Single and EP Covers, Album and Era Campaigns, Vinyl and CD Packaging, Merchandise, Custom Paintings, Editorial Design, Logos, Tour Posters, Flyers, Motion Design, Custom Type, Websites and more." },
+      { label: "Paintings", go: "playground", html: "Years of experimenting as a traditional artist and exploring art led me to bring painting into my graphic design work as a way of creating my own style." },
+      { label: "Early Years", go: "about", html: "The fashion industry was my school. I spent nearly 10 years as an art director at a famous Brazilian fashion brand, working on brand identity and editorial design, and that shaped a significant part of my work." },
+      { label: "Who I work with", go: "work", html: "Brands, artists, bands, labels, book publishers, magazines, cultural projects and businesses across the creative industry. Hire me for your next project <a href=\"#contact\">here</a>." },
+      { label: "Personal life", go: "about", html: "I’ve always been an art person who loves pop culture, music, movies, books, games and, of course, fine art. Those things have always inspired me and pushed me to create." }
+    ];
+    /* o que estiver em SITE_CONTENT.paintBar (textos-barra.js) substitui os textos acima */
+    ((typeof SITE_CONTENT !== 'undefined' && SITE_CONTENT.paintBar) || []).slice(0, PAINT_AREAS.length).forEach((c, i) => {
+      const a = PAINT_AREAS[i];
+      if (c.titulo) a.label = c.titulo;
+      if (c.texto) a.html = c.texto.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+      if (c.abre) a.go = c.abre;
+    });
+    /* Enter dentro das crases vira quebra de linha */
+    PAINT_AREAS.forEach(a => { a.html = a.html.trim().replace(/\r?\n/g, '<br>'); });
+    /* a seção What I Do da home repete o texto da tinta azul (um lugar só para editar) */
+    document.getElementById('what-i-do-text').innerHTML = PAINT_AREAS[1].html;
+
+    /* ---------- TEXTOS DAS PÁGINAS (textos-site.js) ---------- */
+    (function applySiteTexts() {
+      if (typeof SITE_TEXTS === 'undefined') return;
+      const get = key => key.split('.').reduce((obj, k) => obj && obj[k], SITE_TEXTS);
+      document.querySelectorAll('[data-text]').forEach(el => {
+        const value = get(el.dataset.text);
+        if (value) el.textContent = value;
+      });
+      document.querySelectorAll('[data-placeholder]').forEach(el => {
+        const value = get(el.dataset.placeholder);
+        if (value) el.placeholder = value;
+      });
+    })();
+
+    /* ajuste fino: se o corte automático errar, informe os 5 cortes em fração da largura, ex.: [0.17, 0.33, 0.5, 0.67, 0.84] */
+    const PAINT_CUTS = null;
+    /* quanto de cada ponta da cor fica sem esticar (0.2 = 20%; máximo 0.3) */
+    const PAINT_CAP = 0.2;
+
+    (function paintBar() {
+      const bar = document.getElementById('paintbar');
+      const track = bar.querySelector('.paintbar-track');
+      const caption = bar.querySelector('.paint-caption');
+      const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const small = window.matchMedia('(max-width: 800px)');
+      const source = new Image();
+      let parts = [], segs = [], active = -1, timer, textTimer;
+
+      /* acha onde a cor muda, coluna por coluna */
+      function detect(img) {
+        const W = 600, H = 60, n = PAINT_AREAS.length;
+        let left = 0, right = W, cuts = [];
+        try {
+          const c = document.createElement('canvas');
+          c.width = W; c.height = H;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, W, H);
+          const d = ctx.getImageData(0, 0, W, H).data;
+          const cols = Array.from({ length: W }, (_, x) => {
+            let r = 0, g = 0, b = 0, a = 0;
+            for (let y = 0; y < H; y++) {
+              const i = (y * W + x) * 4, w = d[i + 3] / 255;
+              r += d[i] * w; g += d[i + 1] * w; b += d[i + 2] * w; a += w;
+            }
+            return a > 1 ? [r / a, g / a, b / a] : null;
+          });
+          left = Math.max(0, cols.findIndex(Boolean));
+          while (right > left + 1 && !cols[right - 1]) right--;
+          const diff = x => {
+            const p = cols[x - 3], q = cols[x + 3];
+            if (!p || !q) return 0;
+            return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+          };
+          const min = (right - left) / (n * 2);
+          Array.from({ length: right - left }, (_, i) => left + i)
+            .filter(x => x > left + min && x < right - min)
+            .sort((a, b) => diff(b) - diff(a))
+            .forEach(x => {
+              if (cuts.length < n - 1 && diff(x) > 25 && cuts.every(k => Math.abs(k - x) >= min)) cuts.push(x);
+            });
+        } catch (e) { /* aberto via file://: usa divisão igual */ }
+        if (PAINT_CUTS) cuts = PAINT_CUTS.map(f => f * W);
+        else if (cuts.length < n - 1) cuts = Array.from({ length: n - 1 }, (_, i) => left + (right - left) * (i + 1) / n);
+        const edges = [left, ...cuts.sort((a, b) => a - b), right];
+        return edges.slice(0, -1).map((x, i) => ({ x: x / W, w: (edges[i + 1] - x) / W, total: (right - left) / W }));
+      }
+
+      /* largura de cada cor, em % da barra em repouso */
+      function widths(active) {
+        if (active < 0) return parts.map(p => p.w / p.total * 100);
+        /* a barra mantém o comprimento: a cor escolhida ocupa 45% e as outras dividem o resto */
+        return parts.map((_, i) => i === active ? 45 : 55 / (parts.length - 1));
+      }
+
+      function open(i) {
+        clearTimeout(timer);
+        const changed = i !== active;
+        active = i;
+        const w = widths(active);
+        segs.forEach((el, k) => {
+          el.style.width = w[k] + '%';
+          el.setAttribute('aria-expanded', String(k === i));
+        });
+        if (i < 0) { clearTimeout(textTimer); bar.classList.remove('is-open'); return; }
+
+        clearTimeout(textTimer);
+        if (!changed) return;
+        /* a tinta responde na hora; o texto espera o cursor assentar, para não piscar na passagem */
+        const wasOpen = bar.classList.contains('is-open');
+        bar.classList.remove('is-open');
+        const write = () => {
+          const area = PAINT_AREAS[i];
+          const label = caption.querySelector('.paint-label');
+          label.textContent = area.label;
+          if (area.go === 'what-i-do') {
+            /* este título é clicável: leva até a seção What I Do da home */
+            label.innerHTML = '<a href="#what-i-do"></a>';
+            label.firstChild.textContent = area.label;
+          }
+          caption.querySelector('.paint-text').innerHTML = area.html;
+          bar.classList.toggle('is-above', i % 2 === 0); /* alterna: cima, baixo, cima... */
+          place(i);
+          fitMobile();
+          void caption.offsetWidth; /* reinicia a entrada do texto */
+          bar.classList.add('is-open');
+        };
+        if (wasOpen) textTimer = setTimeout(write, 110);
+        else write();
+      }
+
+      /* qual cor está sob o cursor: calculado pelo desenho final, não pelos blocos em movimento */
+      function pick(clientX) {
+        const T = track.clientWidth, x = clientX - track.getBoundingClientRect().left;
+        const w = widths(active).map(v => v / 100 * T);
+        let edge = (T - w.reduce((a, b) => a + b, 0)) / 2;
+        const spans = w.map(v => [edge, edge += v]);
+        /* folga de 6px na divisa: a mão tremendo não fica alternando as cores */
+        if (active >= 0 && x >= spans[active][0] - 6 && x <= spans[active][1] + 6) return active;
+        const hit = spans.findIndex(sp => x < sp[1]);
+        return hit < 0 ? spans.length - 1 : hit;
+      }
+
+      track.addEventListener('pointermove', e => {
+        if (!mouse.matches || !segs.length) return;
+        clearTimeout(timer);
+        const i = pick(e.clientX);
+        if (i !== active) open(i);
+      });
+
+      /* desktop: o texto fica centralizado sob a cor esticada */
+      function place(i) {
+        caption.style.left = caption.style.width = '';
+        if (small.matches) return;
+        /* centro exato da cor esticada, já na posição final da animação */
+        const w = widths(i), T = track.clientWidth;
+        const total = w.reduce((a, b) => a + b, 0);
+        const mid = ((100 - total) / 2 + w.slice(0, i).reduce((a, b) => a + b, 0) + w[i] / 2) / 100 * T
+          + parts.length / 4 - i / 2; /* compensa a sobreposição de 0,5px entre as cores */
+        const center = track.getBoundingClientRect().left + mid;
+        /* perto da borda da tela o bloco estreita, mas nunca sai do centro da cor */
+        const room = 2 * (Math.min(center, document.documentElement.clientWidth - center) - 24);
+        const width = Math.min(caption.getBoundingClientRect().width, room);
+        caption.style.width = width + 'px';
+        caption.style.left = (mid - width / 2) + 'px';
+      }
+
+      /* celular: texto grande; só diminui se a tela for baixa demais para ele caber */
+      function fitMobile() {
+        const text = caption.querySelector('.paint-text');
+        text.style.fontSize = '';
+        if (!small.matches) return;
+        const hero = bar.parentElement;
+        const top = hero.getBoundingClientRect().top + siteHeader.offsetHeight;
+        const bottom = hero.querySelector('.hero-scroll-arrow').getBoundingClientRect().top;
+        const fits = () => {
+          const b = bar.getBoundingClientRect();
+          const h = caption.offsetHeight;
+          return bar.classList.contains('is-above') ? b.top - h >= top : b.bottom + h <= bottom;
+        };
+        let size = parseFloat(getComputedStyle(text).fontSize);
+        while (!fits() && size > 15) text.style.fontSize = (size -= 0.5) + 'px';
+      }
+
+      const closeSoon = () => { clearTimeout(timer); timer = setTimeout(() => open(-1), 280); };
+
+      source.onload = () => {
+        parts = detect(source);
+        track.style.aspectRatio = `${source.naturalWidth * parts[0].total} / ${source.naturalHeight}`;
+        track.innerHTML = '';
+        segs = parts.map((p, i) => {
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'paint-seg';
+          el.setAttribute('aria-label', PAINT_AREAS[i].label);
+          /* 3 fatias: as pontas mantêm o tamanho original e só o miolo estica */
+          const cap = p.w * PAINT_CAP;
+          [[p.x, cap, 'cap'], [p.x + cap, p.w - 2 * cap, 'mid'], [p.x + p.w - cap, cap, 'cap']].forEach(([x, w, kind]) => {
+            const slice = document.createElement('span');
+            slice.className = 'paint-' + kind;
+            slice.style.backgroundImage = `url("${source.getAttribute('src')}")`;
+            slice.style.backgroundSize = `${100 / w}% 100%`;
+            slice.style.backgroundPosition = `${x / (1 - w) * 100}% 0`;
+            if (kind === 'cap') slice.style.width = `${w / p.total * 100}cqw`;
+            el.appendChild(slice);
+          });
+          el.addEventListener('focus', () => { if (el.matches(':focus-visible')) open(i); });
+          el.addEventListener('click', e => {
+            if (mouse.matches || e.detail === 0) {
+              /* abre a cor que está esticada, mesmo durante a animação */
+              const k = e.detail && active >= 0 ? active : i;
+              el.blur();
+              if (PAINT_AREAS[k].go === 'what-i-do') { open(-1); goToWhatIDo(); }
+              else navigateTo(PAINT_AREAS[k].go);
+            }
+            else open(i);
+          });
+          track.appendChild(el);
+          return el;
+        });
+        open(-1);
+
+        /* altura em pixels: não depende de como cada navegador calcula porcentagens */
+        const ratio = source.naturalHeight / (source.naturalWidth * parts[0].total);
+        const size = () => {
+          if (track.clientWidth) track.style.height = (track.clientWidth * ratio) + 'px';
+        };
+        size();
+        window.addEventListener('resize', size);
+        window.addEventListener('hashchange', () => setTimeout(size, 500));
+        if ('ResizeObserver' in window) new ResizeObserver(size).observe(bar);
+      };
+      source.src = 'assets/tinta-isolada.png';
+
+      caption.addEventListener('click', e => {
+        if (!e.target.closest('a[href="#what-i-do"]')) return;
+        e.preventDefault();
+        open(-1);
+        goToWhatIDo();
+      });
+
+      bar.addEventListener('mouseenter', () => clearTimeout(timer));
+      bar.addEventListener('mouseleave', () => { if (mouse.matches) closeSoon(); });
+      bar.addEventListener('focusout', e => { if (!bar.contains(e.relatedTarget) && mouse.matches) closeSoon(); });
+      document.addEventListener('click', e => { if (active >= 0 && !bar.contains(e.target)) open(-1); });
+      window.addEventListener('hashchange', () => setTimeout(() => open(-1), 400)); /* recolhe já coberta pela cortina */
+      window.addEventListener('resize', () => { if (active >= 0) open(-1); });
+    })();
+
+    /* ---------- MENU LATERAL MOBILE ---------- */
+    const mobileBurger   = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer   = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+ 
+    function setMobileMenu(open) {
+      document.body.classList.toggle('mobile-menu-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (mobileBurger) mobileBurger.setAttribute('aria-expanded', String(open));
+      if (mobileDrawer) mobileDrawer.setAttribute('aria-hidden', String(!open));
+    }
+ 
+    if (mobileBurger) {
+      mobileBurger.addEventListener('click', () => {
+        const isOpen = document.body.classList.contains('mobile-menu-open');
+        setMobileMenu(!isOpen);
+      });
+    }
+ 
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+    }
+ 
+    document.querySelectorAll('.mobile-drawer-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.nav;
+        setMobileMenu(false);
+        if (target) navigateTo(target);
+      });
+    });
+ 
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) {
+        setMobileMenu(false);
+      }
+    });
+ 
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 800 && document.body.classList.contains('mobile-menu-open')) {
+        setMobileMenu(false);
+      }
+      updateProject2HeroLogo();
+    });
+ 
+    /* ---------- MENU SUSPENSO COM FUNDO CLARO NO HOVER DO LOGO (DESKTOP) ---------- */
+    let closeMenuTimer = null;
+ 
+    function openTopMenu() {
+      if (window.innerWidth <= 800) return;
+      clearTimeout(closeMenuTimer);
+      siteHeader.classList.add('is-open');
+    }
+ 
+    function scheduleCloseTopMenu() {
+      clearTimeout(closeMenuTimer);
+      closeMenuTimer = setTimeout(() => {
+        siteHeader.classList.remove('is-open');
+      }, 180);
+    }
+ 
+    navZone.addEventListener('pointerenter', openTopMenu);
+    navZone.addEventListener('pointerleave', scheduleCloseTopMenu);
+ 
+    /* ---------- ANIMAÇÃO DE ENTRADA DOS OBJETOS AO ROLAR ---------- */
+    let objectObserver = null;
+ 
+    function observeAnimatedObjects() {
+      const targets = document.querySelectorAll('.view.active .anim-obj');
+      if (objectObserver) objectObserver.disconnect();
+ 
+      if ('IntersectionObserver' in window) {
+        objectObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              objectObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+ 
+        targets.forEach(el => {
+          if (el.classList.contains('in')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.94) {
+            el.classList.add('in');
+          } else {
+            objectObserver.observe(el);
+          }
+        });
+      } else {
+        targets.forEach(el => el.classList.add('in'));
+      }
+    }
+ 
+    /* ---------- RENDER: SELECTED WORKS (HOME + PÁGINA WORK) ---------- */
+    function renderWork() {
+      const card = (p, idx) => `
+        <a class="work-item anim-obj" style="--stagger: ${(idx % 3) * 110}ms;" href="#${p.id}">
+          <div class="work-img${p.hoverMedia ? ' has-hover' : ''}">
+            ${renderVitrineMedia(p.coverMedia, '', p.title)}
+            ${p.hoverMedia ? renderVitrineMedia(p.hoverMedia, 'work-img-hover', '') : ''}
+          </div>
+          <div class="work-cap">
+            <h3 class="work-name">${p.title} <span>(${p.year})</span></h3>
+            <p class="work-cat">${p.category}</p>
+            <p class="work-line">${p.line}</p>
+          </div>
+        </a>`;
+ 
+      const homeGrid = document.getElementById('work-rows');
+      const pageGrid = document.getElementById('work-page-rows');
+ 
+      if (homeGrid) {
+        homeGrid.innerHTML = projects.slice(0, HOME_LIMIT).map(card).join('');
+        bindRandomHoverSwatches(homeGrid);
+      }
+      if (pageGrid) {
+        pageGrid.innerHTML = projects.map(card).join('');
+        bindRandomHoverSwatches(pageGrid);
+      }
+      observeAnimatedObjects();
+    }
+ 
+    /* ---------- RENDER: PÁGINA DO PROJETO ---------- */
+    const REST_LAYOUT = ['wide', 'square', 'wide', 'pair', 'pair', 'wide'];
+ 
+    /* mobile usa projetoN-full-mobile.jpg; se não existir, cai no -full.jpg normal */
+    const mobileMQ = window.matchMedia('(max-width: 800px)');
+
+    function heroCandidatesFor(p) {
+      const list = mobileMQ.matches
+        ? [p.heroMobile, p.hero, p.cover, p.firstImage]
+        : [p.hero, p.cover, p.firstImage];
+      return list.filter(Boolean);
+    }
+
+    function heroFallback(img) {
+      const list = JSON.parse(img.dataset.fallbacks || '[]');
+      if (list.length) {
+        img.dataset.fallbacks = JSON.stringify(list.slice(1));
+        img.src = list[0];
+      } else {
+        img.style.opacity = 0;
+      }
+    }
+ 
+    /* se a janela cruzar o limite mobile/desktop com um projeto aberto, troca a imagem do topo */
+    mobileMQ.addEventListener('change', () => {
+      const img = views.project && views.project.querySelector('.project-hero img');
+      if (!img) return;
+      const p = projects.find(x => String(x.n) === img.dataset.projectN);
+      if (!p) return;
+      const list = heroCandidatesFor(p);
+      img.style.opacity = '';
+      img.dataset.fallbacks = JSON.stringify(list.slice(1));
+      img.src = list[0];
+    });
+
+    const mediaCache = {};
+
+    async function fileExists(src) {
+      try {
+        const res = await fetch(src, { method: 'HEAD', cache: 'no-cache' });
+        if (res.ok) return !(res.headers.get('content-type') || '').includes('text/html');
+        if (res.status === 404) return false;
+      } catch (e) {
+        /* site aberto direto do computador (file://) */
+      }
+      /* servidor recusou ou limitou a consulta: tenta carregar o próprio arquivo */
+      return src.endsWith('.mp4') ? videoExists(src) : imageExists(src);
+    }
+
+    async function findMedia(prefix) {
+      for (const ext of MEDIA_EXTS) {
+        const src = `${prefix}.${ext}`;
+        if (await fileExists(src)) return { src, ext };
+      }
+      return null;
+    }
+
+    function discoverProjectMedia(n) {
+      mediaCache[n] ||= (async () => {
+        const found = [];
+        for (let start = 1; start <= PROBE_MAX; start += MEDIA_BATCH) {
+          const hits = await Promise.all(Array.from({ length: MEDIA_BATCH },
+            (_, i) => findMedia(`${projectBase(n)}-imagem${start + i}`)));
+          const batch = hits.filter(Boolean);
+          if (!batch.length) break;
+          found.push(...batch);
+        }
+        /* guarda o número do arquivo (imagem10, imagem11...) */
+        /* se não achou nada, não guarda o resultado: tenta de novo na próxima visita */
+        if (!found.length) delete mediaCache[n];
+        return found.map(m => ({ ...m, num: Number(m.src.match(/-imagem(\d+)\./)[1]) }));
+      })();
+      return mediaCache[n];
+    }
+
+    async function renderProjectMedia(p) {
+      const gallery = views.project.querySelector('.project-gallery');
+      const restBox = views.project.querySelector('.project-rest');
+      const media = await discoverProjectMedia(p.n);
+      if (!gallery.isConnected) return; /* já trocou de página */
+
+      const fig = (m, cls, k) => {
+        const motion = m.ext === 'mp4' || m.ext === 'gif';
+        const free = m.num >= 10; /* da imagem 10 em diante: proporção livre */
+        const tag = m.ext === 'mp4'
+          ? `<video src="${m.src}" autoplay loop muted playsinline preload="metadata" onerror="removeMedia(this)"></video>`
+          : `<img src="${m.src}" alt="${p.title} — ${k + 1}" loading="lazy" decoding="async" onerror="removeMedia(this)">`;
+        return `<figure class="project-media ${cls}${motion ? ' is-motion' : ''}${free ? ' is-free' : ''}" style="animation-delay:${Math.min(k, 8) * 0.06}s">${tag}</figure>`;
+      };
+
+      /* o número do arquivo define a posição e o formato: se faltar um, os outros não mudam */
+      gallery.innerHTML = media.filter(m => m.num <= 3).map(m => fig(m, '', m.num - 1)).join('');
+
+      const rest = media.filter(m => m.num > 3);
+      let html = '';
+      for (let n = 0; n < rest.length; n++) {
+        const m = rest[n];
+        const kind = REST_LAYOUT[m.num - 4] || 'wide';
+        if (kind === 'pair') {
+          /* imagem7 e imagem8 dividem a mesma linha */
+          let pairHtml = fig(m, 'pr-tall', m.num - 1);
+          const next = rest[n + 1];
+          if (next && REST_LAYOUT[next.num - 4] === 'pair') {
+            pairHtml += fig(next, 'pr-tall', next.num - 1);
+            n++;
+          }
+          html += `<div class="pr-pair">${pairHtml}</div>`;
+        } else {
+          html += fig(m, kind === 'square' ? 'pr-square' : 'pr-wide', m.num - 1);
+        }
+      }
+      restBox.innerHTML = html;
+      restBox.hidden = !html;
+
+      views.project.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
+    }
+
+    function removeMedia(img) {
+      const fig  = img.closest('.project-media');
+      if (!fig) return;
+      const pair = fig.parentElement;
+      fig.remove();
+      if (pair && pair.classList.contains('pr-pair') && !pair.children.length) pair.remove();
+    }
+ 
+    function renderProject(p) {
+      const i    = projects.indexOf(p);
+      const prev = projects[i - 1];
+      const next = projects[i + 1];
+      /* palavras com hífen (ex.: e-commerce) não quebram no meio */
+      const paragraphs = p.description.split('\n\n')
+        .map(t => `<p>${t.replace(/[A-Za-zÀ-ÿ]+(?:-[A-Za-zÀ-ÿ]+)+/g, '<span style="white-space:nowrap">$&</span>')}</p>`).join('');
+ 
+      const heroCandidates = heroCandidatesFor(p);
+      /* só a inicial de cada categoria é ajustada; o restante segue como foi escrito */
+      const category = String(p.category).replace(/(^|,\s*)(\p{Ll})/gu, (_, sep, letra) => sep + letra.toUpperCase());
+
+      const hero = `
+        <div class="project-hero">
+          <img src="${heroCandidates[0]}" alt="${p.title}" decoding="async" data-project-n="${p.n}"
+               data-fallbacks='${JSON.stringify(heroCandidates.slice(1))}'
+               onerror="heroFallback(this)">
+        </div>`;
+ 
+      views.project.innerHTML = `
+        ${hero}
+        <div class="project-wrap">
+          <div class="project-layout">
+            <aside class="project-info">
+              <h1 class="project-title">${p.title}</h1>
+              <p class="project-meta"><span>${category}</span><span>${p.year}</span></p>
+              <div class="project-desc">${paragraphs}</div>
+            </aside>
+            <div class="project-gallery"></div>
+          </div>
+          <div class="project-rest" hidden></div>
+          <div class="project-cta"><a class="cta-btn" href="#contact">${TEXTOS.projectPage?.cta || 'Let’s Work Together'}</a></div>
+        </div>`;
+ 
+      renderProjectMedia(p);
+ 
+      arrowPrev.hidden = !prev;
+      arrowNext.hidden = !next;
+      if (prev) arrowPrev.href = '#' + prev.id;
+      if (next) arrowNext.href = '#' + next.id;
+    }
+ 
+    arrowPrev.addEventListener('click', e => {
+      if (arrowPrev.hidden || isTransitioning) return;
+      e.preventDefault();
+      projectNavDirection = 'prev';
+      const targetHash = arrowPrev.getAttribute('href').replace('#', '');
+      if (location.hash === '#' + targetHash) route();
+      else location.hash = targetHash;
+    });
+ 
+    arrowNext.addEventListener('click', e => {
+      if (arrowNext.hidden || isTransitioning) return;
+      e.preventDefault();
+      projectNavDirection = 'next';
+      const targetHash = arrowNext.getAttribute('href').replace('#', '');
+      if (location.hash === '#' + targetHash) route();
+      else location.hash = targetHash;
+    });
+ 
+    /* ---------- RENDER: PLAYGROUND SCATTER GALLERY ---------- */
+    async function renderPlayground() {
+      const gallery = document.getElementById('scatter-gallery');
+      const items = await discoverPlayground();
+      gallery.innerHTML = items.map(item => `
+        <figure class="scatter-item">
+          <div class="scatter-box">
+            <img src="${item.src}" alt="" loading="lazy" decoding="async" draggable="false"
+                 onerror="this.closest('.scatter-item')?.remove()">
+          </div>
+        </figure>`).join('');
+    }
+ 
+    /* ---------- FORMULÁRIO DE CONTATO ---------- */
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+ 
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+ 
+      if (!name || !email) {
+        contactStatus.textContent = TEXTOS.contact?.errorMissing || 'Please fill in your name and email.';
+        return;
+      }
+ 
+      const subject = encodeURIComponent(`${TEXTOS.contact?.mailSubject || 'New inquiry from'} ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message || '(No message provided)'}`
+      );
+ 
+      contactStatus.textContent = TEXTOS.contact?.opening || 'Opening your mail client...';
+      window.location.href = `mailto:${TEXTOS.email || 'hello@moisesnascimento.com'}?subject=${subject}&body=${body}`;
+    });
+ 
+    /* ---------- NAVEGAÇÃO COM CORTINA (SEM ROLAGEM ANIMADA) ---------- */
+    function instantScrollTo(y) {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    }
+ 
+    function showView(name) {
+      current = name;
+      Object.entries(views).forEach(([key, el]) => el.classList.toggle('active', key === name));
+      document.body.classList.toggle('on-project', name === 'project');
+      if (name !== 'project') activeProjectId = null;
+      if (name === 'about') renderAboutAssets();
+      if (name === 'playground') renderPlayground();
+      observeAnimatedObjects();
+      updateProject2HeroLogo();
+    }
+ 
+    function applyRouteState(from) {
+      const hash = location.hash.replace('#', '');
+      const project = projects.find(p => p.id === hash);
+ 
+      if (project) {
+        if (from === 'home') lastHomeY = window.scrollY;
+        activeProjectId = project.id;
+        renderProject(project);
+        showView('project');
+        instantScrollTo(0);
+        updateProject2HeroLogo();
+      } else if (hash === 'work') {
+        showView('work');
+        instantScrollTo(0);
+      } else if (hash === 'about') {
+        showView('about');
+        instantScrollTo(0);
+      } else if (hash === 'playground') {
+        showView('playground');
+        instantScrollTo(0);
+      } else if (hash === 'contact') {
+        showView('contact');
+        instantScrollTo(0);
+      } else {
+        showView('home');
+        const y = (hash !== 'home' && from === 'project' && lastHomeY != null) ? lastHomeY : 0;
+        instantScrollTo(y);
+      }
+    }
+ 
+    function resetCurtainClasses() {
+      curtain.classList.remove(
+        'enter', 'leave',
+        'project-nav-mode',
+        'nav-next-prep', 'nav-next-enter', 'nav-next-leave',
+        'nav-prev-prep', 'nav-prev-enter', 'nav-prev-leave'
+      );
+    }
+ 
+    function runPageTransition(from, onMidpoint) {
+      clearTransitionTimers();
+      isTransitioning = true;
+ 
+      const dir = projectNavDirection;
+      projectNavDirection = null;
+ 
+      resetCurtainClasses();
+ 
+      const finishMidpointAndLeave = (enterCls, leaveCls) => {
+        const t1 = setTimeout(() => {
+          onMidpoint();
+          const t2 = setTimeout(() => {
+            requestAnimationFrame(() => {
+              curtain.classList.remove(enterCls);
+              curtain.classList.add(leaveCls);
+              const t3 = setTimeout(() => {
+                resetCurtainClasses();
+                isTransitioning = false;
+              }, 460);
+              transitionTimers.push(t3);
+            });
+          }, 70);
+          transitionTimers.push(t2);
+        }, 360);
+        transitionTimers.push(t1);
+      };
+ 
+      if (dir === 'next' || dir === 'prev') {
+        const prepCls  = dir === 'next' ? 'nav-next-prep'  : 'nav-prev-prep';
+        const enterCls = dir === 'next' ? 'nav-next-enter' : 'nav-prev-enter';
+        const leaveCls = dir === 'next' ? 'nav-next-leave' : 'nav-prev-leave';
+ 
+        curtain.classList.add('project-nav-mode', prepCls);
+        void curtain.offsetWidth;
+ 
+        requestAnimationFrame(() => {
+          curtain.classList.remove(prepCls);
+          curtain.classList.add(enterCls);
+        });
+ 
+        finishMidpointAndLeave(enterCls, leaveCls);
+        return;
+      }
+ 
+      void curtain.offsetWidth;
+      requestAnimationFrame(() => {
+        curtain.classList.add('enter');
+      });
+ 
+      finishMidpointAndLeave('enter', 'leave');
+    }
+ 
+    let forceTransition = false;
+ 
+    function route() {
+      const prevView = current;
+      const targetHash = location.hash.replace('#', '');
+      const isProjectTarget = !!projects.find(p => p.id === targetHash);
+      const isProjectToProject = prevView === 'project' && isProjectTarget;
+      const isPageSwap =
+        forceTransition ||
+        isProjectToProject ||
+        (prevView === 'project' && !isProjectTarget) ||
+        (prevView !== 'project' && isProjectTarget) ||
+        PAGE_VIEWS.includes(targetHash) ||
+        (PAGE_VIEWS.includes(prevView) && prevView !== targetHash);
+ 
+      forceTransition = false;
+ 
+      if (isPageSwap) {
+        runPageTransition(prevView, () => applyRouteState(prevView));
+      } else {
+        projectNavDirection = null;
+        applyRouteState(prevView);
+      }
+    }
+ 
+    function navigateTo(view) {
+      siteHeader.classList.remove('is-open');
+      setMobileMenu(false);
+ 
+      projectNavDirection = null;
+      lastHomeY = null;
+ 
+      const targetHash = '#' + view;
+      if (location.hash === targetHash) {
+        forceTransition = true;
+        route();
+        return;
+      }
+ 
+      forceTransition = true;
+      location.hash = view;
+    }
+ 
+    /* ---------- PROTEÇÃO DAS IMAGENS ---------- */
+    const PROTECTED_SELECTOR = 'img, video, .work-img, .project-media, .project-hero, .scatter-box, .photobooth, .hero, .mini-paint';
+ 
+    ['contextmenu', 'dragstart'].forEach(ev => {
+      document.addEventListener(ev, e => {
+        if (e.target.closest && e.target.closest(PROTECTED_SELECTOR)) e.preventDefault();
+      });
+    });
+ 
+    document.querySelectorAll('img, video').forEach(el => { el.draggable = false; });
+ 
+    new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      (n.matches('img, video') ? [n] : [...n.querySelectorAll('img, video')]).forEach(el => { el.draggable = false; });
+    }))).observe(document.body, { childList: true, subtree: true });
+ 
+    window.addEventListener('hashchange', route);
+ 
+    bindRandomHoverSwatches(document);
+ 
+    const opensProjectDirectly = /^projeto-\d+$/.test(location.hash.replace('#', ''));
+    if (!opensProjectDirectly) applyRouteState('home');
+ 
+    discoverProjects().then(list => {
+      projects = list;
+      renderWork();
+      if (opensProjectDirectly) applyRouteState('home');
+    });
+  </script>
+ 
+</body>
+</html>
