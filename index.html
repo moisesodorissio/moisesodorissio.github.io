@@ -126,6 +126,13 @@
       background-image: var(--bg-project-transition);
     }
  
+    /* no celular (em pé ou deitado), a troca entre projetos usa sempre a imagem mobile */
+    @media (max-width: 800px), (max-height: 500px) and (pointer: coarse) {
+      #page-curtain.project-nav-mode {
+        background-image: url('assets/transicao-navegacao-projetos-mobile.jpg');
+      }
+    }
+
     #page-curtain.project-nav-mode.nav-next-prep {
       transition: none;
       opacity: 0;
@@ -849,7 +856,7 @@
     .photobooth {
       width: fit-content;
       max-width: calc(100% - 2 * var(--gutter));
-      margin: clamp(120px, 15vw, 260px) auto 0;
+      margin: clamp(56px, 7vw, 120px) auto 0;
     }
  
     .photobooth[hidden] {
@@ -861,17 +868,17 @@
       display: block;
       width: auto;
       height: auto;
-      max-width: min(100%, 720px);
-      max-height: clamp(280px, 30vw, 500px);
+      max-width: min(100%, 1200px);
+      max-height: min(clamp(420px, 48vw, 860px), 82vh);
     }
  
     @media (max-width: 850px) {
-      .photobooth img { max-height: 340px; }
+      .photobooth img { max-height: 520px; }
     }
  
     .about-flow {
       --flow-fs: clamp(22px, 3.1vw, 56px);
-      margin-top: clamp(100px, 13vw, 230px);
+      margin-top: clamp(56px, 7vw, 120px);
       padding-bottom: clamp(96px, 12vw, 156px);
       text-align: left;
     }
@@ -890,24 +897,10 @@
       margin-top: clamp(32px, 4vw, 64px);
     }
  
-    .about-flow p.about-contact-wrap {
-      /* mesma largura em px dos outros parágrafos (26 x o corpo do texto), para alinhar à esquerda */
-      max-width: calc(26 * var(--flow-fs));
-      margin-top: clamp(48px, 6vw, 88px);
-      font-size: clamp(22px, 2.5vw, 40px);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.035em;
-    }
- 
     .about-flow .about-contact-link {
-      font-size: inherit;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 6px;
-      text-decoration-thickness: 2px;
+      text-decoration: none;
     }
- 
+
     .about-flow .work-grid {
       margin: clamp(80px, 10vw, 160px) 0;
     }
@@ -1817,8 +1810,10 @@
 
     const videoExists = src => new Promise(resolve => {
       const video = document.createElement('video');
+      let limite;
       const done = ok => {
-        video.onloadeddata = null;
+        clearTimeout(limite);
+        video.onloadedmetadata = null;
         video.onerror = null;
         video.removeAttribute('src');
         video.load();
@@ -1826,7 +1821,9 @@
       };
       video.preload = 'metadata';
       video.muted = true;
-      video.onloadeddata = () => done(true);
+      video.onloadedmetadata = () => done(true);
+      /* se o navegador não responder, segue em frente para não travar as outras imagens */
+      limite = setTimeout(() => done(false), 6000);
       video.onerror = () => done(false);
       video.src = src;
     });
@@ -1905,7 +1902,7 @@
     const ABOUT_GALLERY_FILES = [
       { src: `${ABOUT_DIR}/about2.jpg`,  alt: 'About 2' },
       { src: `${ABOUT_DIR}/about3.jpg`,  alt: 'About 3' },
-      { src: `${ABOUT_DIR}/about4.jpeg`, alt: 'About 4' }
+      { src: `${ABOUT_DIR}/about4.jpg`,  alt: 'About 4' }
     ];
     let aboutLoaded = false;
  
@@ -1920,6 +1917,10 @@
       }
       aboutLoaded = true;
  
+      /* se a about4.jpg não existir, usa a about4.jpeg */
+      const last = ABOUT_GALLERY_FILES[2];
+      if (!(await imageExists(last.src))) last.src = `${ABOUT_DIR}/about4.jpeg`;
+
       const [hasHero, ...galleryHits] = await Promise.all([
         imageExists(ABOUT_HERO_FILE),
         ...ABOUT_GALLERY_FILES.map(item => imageExists(item.src))
@@ -1951,7 +1952,7 @@
     /* ---------- PLAYGROUND (SISTEMA AUTOMÁTICO: playground1.jpg, playground2.jpg...) ---------- */
     const PLAYGROUND_DIR    = 'assets';
     const PLAYGROUND_BATCH  = 12;
-    const PLAYGROUND_MAX    = 300;
+    const PLAYGROUND_EXTS   = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'JPG', 'JPEG', 'PNG'];
     let playgroundItems = [];
     let playgroundLoaded = false;
  
@@ -1963,24 +1964,31 @@
       img.src = src;
     });
 
+    async function findPlayground(n) {
+      for (const ext of PLAYGROUND_EXTS) {
+        const src = `${PLAYGROUND_DIR}/playground${n}.${ext}`;
+        const size = await probeImage(src);
+        if (size) return { src, ...size };
+      }
+      return null;
+    }
+
     async function discoverPlayground() {
       if (playgroundLoaded) return playgroundItems;
       const found = [];
-      for (let start = 1; start <= PLAYGROUND_MAX; start += PLAYGROUND_BATCH) {
-        const nums = Array.from({ length: PLAYGROUND_BATCH }, (_, i) => start + i);
-        const hits = await Promise.all(nums.map(n => probeImage(`${PLAYGROUND_DIR}/playground${n}.jpg`)));
-        const batch = nums.map((n, i) => hits[i] ? { n, ...hits[i] } : null).filter(Boolean);
+      /* sem limite: só para quando um bloco inteiro de números não existir */
+      for (let start = 1; ; start += PLAYGROUND_BATCH) {
+        const hits = await Promise.all(Array.from({ length: PLAYGROUND_BATCH },
+          (_, i) => findPlayground(start + i)));
+        const batch = hits.filter(Boolean);
         if (!batch.length) break;
         found.push(...batch);
       }
-      playgroundItems = found.map(({ n, w, h }) => ({
-        src: `${PLAYGROUND_DIR}/playground${n}.jpg`,
-        w, h
-      }));
+      playgroundItems = found;
       playgroundLoaded = true;
       return playgroundItems;
     }
- 
+
     const views = {
       home:       document.getElementById('view-home'),
       work:       document.getElementById('view-work'),
