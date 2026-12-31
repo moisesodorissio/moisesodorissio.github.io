@@ -129,21 +129,21 @@ const SITE_CONTENT = {
      description = texto da página interna (um ou mais parágrafos)           */
   projects: [
     {
-      title: "Concept Redesign for Adrianne Lenker’s Album and Vinyl Package",
-      category: "Album Cover, Packaging",
+      title: "Redesign of Adrianne Lenker’s Album and Vinyl Package",
+      category: "Album Cover, Painting, Packaging",
       year: "2026",
-      line: "Concept Redesign for album cover, vinyl package and merch design",
+      line: "Concept album cover, painting, vinyl package and merch design",
       description: [
-        "Concept Redesign for Adrianne Lenker’s album Songs and Instrumentals, and vinyl package, including the cover done as a mixed media art/design of her portrait made with acrylics on paper and digital work, and a merch design concept."
+        "Redesign of Adrianne Lenker’s album Songs and Instrumentals and its vinyl package, including the cover created as a mixed-media portrait made with acrylics on paper and digital work, and a merch design concept."
       ]
     },
     {
-      title: "Merch Design for Caroline Alves",
+      title: "Official Merch Design for Caroline Alves",
       category: "Merch Design",
       year: "2026",
       line: "Merch Design for Caroline Alves’ new EP ‘The Queen of Nothing’",
       description: [
-        "Had the opportunity to work on a merch design piece for Carolina Alves, the Brazilian pop star, for the release of her new EP called The Queen of Nothing."
+        "I had the opportunity to work on a merch design piece for Caroline Alves, the Brazilian pop star, for the release of her new EP called The Queen of Nothing."
       ]
     },
     {
@@ -152,39 +152,63 @@ const SITE_CONTENT = {
       year: "2017-2025",
       line: "All visual work for brand identity and e-commerce campaigns",
       description: [
-        "Had the opportunity to work as a creative inside the brand, developing all range of visual and creative work focused on the brand development and identity, campaigns and e-commerce.<br><br>Throughout the years, I made significant contributions to business growth, helping establish one of Brazil's most recognized brands, making it highly influential across the independent fashion industry and diverse market segments through brand identity, art direction, graphic design and creative strategies."
+        "Had the opportunity to work as a creative inside the brand, developing a full range of visual and creative work focused on brand development and identity, campaigns and e-commerce.<br><br>Throughout the years, I made significant contributions to business growth, helping establish one of Brazil's most recognized brands, making it highly influential across the independent fashion industry and diverse market segments through brand identity, art direction, graphic design and creative strategies."
       ]
     },
     {
       title: "BladeRunner 2099 TV Show Alternative Poster",
-      category: "Poster Design, Mixed Media, Type Design",
+      category: "Poster Design, Mixed-Media, Type Design",
       year: "2026",
-      line: "Concept Poster for the new BladeRunner series on Amazon Prime",
+      line: "Concept Poster for the new BladeRunner series on Prime Video",
       description: [
-        "Inspired by the BladeRunner 2099 TV show, I created a poster exploring the world building and worked on the official type to create an alternative and mixed-media version of it in my style."
+        "Inspired by the BladeRunner 2099 TV show, I created a poster exploring the worldbuilding and reworked the official type into an alternative mixed-media version in my style."
       ]
     },
       {
-      title: "Visuals for Subtitles. Band",
+      title: "Official Visuals for Subtitles. Band",
       category: "Visual Identity for Music",
       year: "2026",
       line: "Visuals for the pop-punk/emo band across digital platforms",
       description: [
-        "Had the opportunity to create some visuals for the pop punk/emo duo Subtitles. across digital platforms to help developing their visual identity."
+        "Had the opportunity to create some visuals for the pop-punk/emo duo Subtitles. across digital platforms to help develop their visual identity."
       ]
     },
    {
-      title: "Concept Flyer for Hayley Williams Tour",
-      category: "Graphic Design, Mixed Media, Flyer Design",
+      title: "Concept Merch Design for State Champs Band",
+      category: "Merch Design, Painting",
+      year: "2026",
+      line: "Concept merch design and painting for the pop-punk champions",
+      description: [
+        "Concept merch design piece for the pop-punk band State Champs, exploring the idea of team sports through traditional painting."
+      ]
+    },
+  {
+      title: "Everything's Beautiful Even When You're Distracted",
+      category: "Type Design, Painting, Analog Process",
+      year: "2026",
+      line: "Analog and experimental design for type and style through painting",
+      description: [
+        "Analog and experimental design, exploring type and style through painting, paper and texture."
+      ]
+    },
+    {
+      title: "Concept Flyer for Hayley Williams’ Tour",
+      category: "Graphic Design, Mixed-Media, Flyer Design",
       year: "2026",
       line: "Redesign of the flyer for Hayley Williams 2027 Tour across Europe",
       description: [
-        "Redesign of the flyer for Hayley Williams 2027 Tour across Europe"
+        "Redesign of the flyer for Hayley Williams 2027 Tour across Europe/UK in a mixed-media design, combining real painting with digital work."
       ]
     },
-{ title: "Project Title 07", category: "Editorial Design",   year: "2024", line: PLACEHOLDER_LINE, description: PLACEHOLDER_TEXT },
-    { title: "Project Title 08", category: "Editorial Design",   year: "2024", line: PLACEHOLDER_LINE, description: PLACEHOLDER_TEXT },
-    { title: "Project Title 09", category: "Typography",         year: "2024", line: PLACEHOLDER_LINE, description: PLACEHOLDER_TEXT },
+     {
+      title: "Concept Merch Design for Emarosa Band",
+      category: "Merch Design, Painting",
+      year: "2026",
+      line: "Concept long-sleeve t-shirt for the emo/pop band Emarosa",
+      description: [
+        "Concept merch design piece for the emo/pop band Emarosa, on a long-sleeve t-shirt, exploring roses through traditional painting."
+      ]
+    },
     { title: "Project Title 10", category: "Brand Identity",     year: "2023", line: PLACEHOLDER_LINE, description: PLACEHOLDER_TEXT },
     { title: "Project Title 11", category: "Art Direction",      year: "2023", line: PLACEHOLDER_LINE, description: PLACEHOLDER_TEXT },
     { title: "Project Title 12", category: "Posters and Flyers", year: "2023", line: PLACEHOLDER_LINE, description: PLACEHOLDER_TEXT }

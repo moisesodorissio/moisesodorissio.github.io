@@ -22,7 +22,7 @@ SITE_CONTENT.paintBar = [
   {
     titulo: `Paintings`,
     texto:  `Years of experimenting as a traditional artist and exploring art led me to bring painting into my graphic design work as a way of creating my own style.`,
-    abre:   `playground`
+    abre:   `work`
   },
   // Laranja
   {
@@ -39,7 +39,7 @@ SITE_CONTENT.paintBar = [
   // Preto
   {
     titulo: `Personal life`,
-    texto:  `I’ve always been an art person who loves pop culture, music, movies, books, games and, of course, fine art. Those things have always inspired me and pushed me to create.`,
+    texto:  `I’ve always loved art, pop culture, music, movies, books and games. Those things have always inspired me and pushed me to create.`,
     abre:   `about`
   }
 ];

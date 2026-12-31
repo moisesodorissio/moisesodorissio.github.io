@@ -1461,22 +1461,6 @@
       .paintbar.is-above .paint-caption { top: auto; bottom: 100%; padding: 0 0 clamp(28px, 3.5vw, 60px); }
     }
 
-    /* ---------- FUNDO DA PÁGINA ABOUT ---------- */
-    body:has(#view-about.active) {
-      background: url('assets/fundo-site-branco.jpg') center / cover fixed;
-    }
-    @media (max-width: 800px), (pointer: coarse) {
-      /* celulares não fixam o fundo direito: usa uma camada própria */
-      body:has(#view-about.active) { background: none; }
-      body:has(#view-about.active)::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background: url('assets/fundo-site-branco.jpg') center / cover;
-      }
-    }
-
     /* ---------- PROTEÇÃO: toque longo, escudo preto, ampliação e impressão ---------- */
     img, video, .project-media {
       -webkit-touch-callout: none;
@@ -1501,6 +1485,9 @@
       html { background: #000; }
       body { display: none !important; }
     }
+    /* PLAYGROUND DESATIVADO: apague este bloco para o botão voltar ao menu */
+    [data-nav="playground"], [onclick="navigateTo('playground')"] { display: none !important; }
+
   </style>
 </head>
 <body>
@@ -1761,7 +1748,6 @@
   </a>
  
   <script src="conteudo.js"></script>
-  <script src="textos-site.js"></script>
   <script src="textos-barra.js"></script>
   <script>
     const HOVER_SWATCH_COLORS = [
@@ -1870,13 +1856,13 @@
     });
 
     async function probeCoverMedia(prefix) {
+      for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
+        const src = `${prefix}.${ext}`;
+        if (await imageExists(src)) return { type: 'image', src };
+      }
       for (const ext of ['mp4', 'webm']) {
         const src = `${prefix}.${ext}`;
         if (await videoExists(src)) return { type: 'video', src };
-      }
-      for (const ext of ['jpg', 'webp', 'png', 'jpeg']) {
-        const src = `${prefix}.${ext}`;
-        if (await imageExists(src)) return { type: 'image', src };
       }
       return null;
     }
@@ -1910,29 +1896,32 @@
       return { ...base, ...c, description: c.description.join('\n\n') };
     }
 
-    async function discoverProjects() {
+    async function discoverProjects(onPartial) {
       const found = [];
+      const montar = extras => {
+        const list = found.map(({ n, coverMedia }, i) =>
+          projeto(n, textosDoProjeto(n, extras[i]?.info || {}), coverMedia, extras[i]?.hoverMedia || null));
+        list.sort((a, b) => NEWEST_FIRST ? b.n - a.n : a.n - b.n);
+        list.forEach(p => {
+          ['title', 'line', 'description'].forEach(k => { p[k] = String(p[k]).replace(/Carolina Alves/g, 'Caroline Alves'); });
+        });
+        return list;
+      };
       for (let start = 1; start <= PROBE_MAX; start += PROBE_BATCH) {
         const nums = Array.from({ length: PROBE_BATCH }, (_, i) => start + i);
         const hits = await Promise.all(nums.map(n => probeCoverMedia(`${projectBase(n)}-vitrine`)));
         const batch = nums.map((n, i) => hits[i] ? { n, coverMedia: hits[i] } : null).filter(Boolean);
         if (!batch.length) break;
         found.push(...batch);
+        onPartial(montar([])); /* mostra as vitrines já encontradas, sem esperar o resto */
       }
- 
+
       const extras = await Promise.all(found.map(async ({ n }) => ({
         info:       await loadProjectInfo(n),
         hoverMedia: await probeCoverMedia(`${projectBase(n)}-vitrine-hover`)
       })));
  
-      const list = found.map(({ n, coverMedia }, i) =>
-        projeto(n, textosDoProjeto(n, extras[i].info), coverMedia, extras[i].hoverMedia));
- 
-      list.sort((a, b) => NEWEST_FIRST ? b.n - a.n : a.n - b.n);
-      list.forEach(p => {
-        ['title', 'line', 'description'].forEach(k => { p[k] = String(p[k]).replace(/Carolina Alves/g, 'Caroline Alves'); });
-      });
-      return list;
+      return montar(extras);
     }
  
     let projects = [];
@@ -2777,7 +2766,7 @@
       } else if (hash === 'about') {
         showView('about');
         instantScrollTo(0);
-      } else if (hash === 'playground') {
+      } else if (hash === 'playground' && false) { /* PLAYGROUND DESATIVADO: apague o && false para reativar */
         showView('playground');
         instantScrollTo(0);
       } else if (hash === 'contact') {
@@ -2963,7 +2952,10 @@
     const opensProjectDirectly = /^projeto-\d+$/.test(location.hash.replace('#', ''));
     if (!opensProjectDirectly) applyRouteState('home');
  
-    discoverProjects().then(list => {
+    discoverProjects(parcial => {
+      projects = parcial;
+      renderWork();
+    }).then(list => {
       projects = list;
       renderWork();
       if (opensProjectDirectly) applyRouteState('home');
